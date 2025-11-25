@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Request a Quote - Funcle 4x4 | Land Cruiser Parts & Camping Gear Quote{% endblock %}
+
+{% block meta_description %}Request a customized quote for Land Cruiser parts, camping gear, or adventure packages from Funcle 4x4. Quick and easy quote request form for your 4x4 needs.{% endblock %}
+
+{% block meta_keywords %}quote request, Land Cruiser quote, parts quote, camping equipment quote, adventure package quote, custom quote, Funcle 4x4{% endblock %}
+
+{% block og_title %}Request a Quote - Funcle 4x4{% endblock %}
+
+{% block og_description %}Get a customized quote for Land Cruiser parts, camping gear, or adventure packages. Fill out our quick quote request form.{% endblock %}
+
+{% block canonical %}<link rel="canonical" href="https://funcle4x4.com/quote/">{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Request a Quote</h1>
+        <p class="page-subtitle">Tell us what you need for your Land Cruiser</p>
+    </div>
+</section>
+
+<!-- Quote Request Section -->
+<section class="quote-request-section section-padding">
+    <div class="container">
+        <div class="quote-form-container">
+            <form method="post" action="{% url 'contact:quote_request' %}" id="quoteForm">
+                {% csrf_token %}
+                
+                <!-- Customer Information -->
+                <div class="form-section">
+                    {{ form.full_name|as_crispy_field }}
+                    <div class="form-row">
+                        <div class="form-col">
+                            {{ form.email|as_crispy_field }}
+                        </div>
+                        <div class="form-col">
+                            {{ form.phone|as_crispy_field }}
+                        </div>
+                    </div>
+                    {{ form.land_cruiser_model|as_crispy_field }}
+                </div>
+                
+                <!-- Product Selection -->
+                <div class="form-section">
+                    <h3 class="section-title">Select Parts</h3>
+                    <p class="section-description">
+                        Choose the parts you need. You can select multiple items.
+                    </p>
+                    
+                    {% if selected_products %}
+                    <div class="selected-products-list">
+                        <h4>Pre-selected Parts:</h4>
+                        {% for product in selected_products %}
+                        <div class="selected-product-item">
+                            <label class="product-checkbox-label">
+                                <input type="checkbox" 
+                                       name="products" 
+                                       value="{{ product.id }}" 
+                                       checked 
+                                       class="product-checkbox">
+                                <div class="product-item-info">
+                                    <h5>{{ product.name }}</h5>
+                                    <p class="product-sku">SKU: {{ product.sku }}</p>
+                                    <p class="product-price">{{ product.get_price_display }}</p>
+                                </div>
+                            </label>
+                            <div class="product-quantity">
+                                <label for="quantity_{{ product.id }}">Qty:</label>
+                                <input type="number" 
+                                       name="quantity_{{ product.id }}" 
+                                       id="quantity_{{ product.id }}" 
+                                       value="1" 
+                                       min="1" 
+                                       max="100"
+                                       class="form-control form-control-sm">
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Additional Products -->
+                    <div class="additional-products">
+                        <button type="button" class="btn btn-outline btn-sm" id="showAllProductsBtn" onclick="toggleProductList()">
+                            <i class="fas fa-plus"></i> Add More Parts
+                        </button>
+                        
+                        <div id="allProductsList" class="all-products-list" style="display: none;">
+                            <h4>All Available Parts:</h4>
+                            <div class="products-search">
+                                <input type="text" 
+                                       id="productSearch" 
+                                       class="form-control" 
+                                       placeholder="Search parts...">
+                            </div>
+                            
+                            <div class="products-checklist" id="productsChecklist">
+                                {% for product in all_products %}
+                                <div class="product-checkbox-item" data-name="{{ product.name|lower }}">
+                                    <label>
+                                        <input type="checkbox" 
+                                               name="products" 
+                                               value="{{ product.id }}"
+                                               {% if product in selected_products %}checked{% endif %}>
+                                        <span class="product-name">{{ product.name }}</span>
+                                        <span class="product-sku-small">({{ product.sku }})</span>
+                                    </label>
+                                    <input type="number" 
+                                           name="quantity_{{ product.id }}" 
+                                           value="1" 
+                                           min="1" 
+                                           max="100"
+                                           class="form-control form-control-sm quantity-input">
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Notes -->
+                <div class="form-section">
+                    {{ form.additional_notes|as_crispy_field }}
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i> Submit Quote Request
+                    </button>
+                    <p class="form-note">
+                        We'll respond with pricing and availability within 24 hours.
+                    </p>
+                </div>
+            </form>
+            
+            <!-- Help Section -->
+            <div class="quote-help">
+                <h3><i class="fas fa-question-circle"></i> Need Help?</h3>
+                <p>
+                    Not sure which parts you need? Contact us directly and our team will help you identify 
+                    the right parts for your Land Cruiser.
+                </p>
+                <a href="https://wa.me/{{ whatsapp_number }}" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+                <a href="{% url 'contact:contact' %}" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i> Contact Form
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleProductList() {
+        const productList = document.getElementById('allProductsList');
+        const btn = document.getElementById('showAllProductsBtn');
+        
+        if (productList.style.display === 'none') {
+            productList.style.display = 'block';
+            btn.innerHTML = '<i class="fas fa-minus"></i> Hide Product List';
+        } else {
+            productList.style.display = 'none';
+            btn.innerHTML = '<i class="fas fa-plus"></i> Add More Parts';
+        }
+    }
+    
+    // Product search functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('productSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const items = document.querySelectorAll('.product-checkbox-item');
+                
+                items.forEach(item => {
+                    const productName = item.getAttribute('data-name');
+                    if (productName.includes(searchTerm)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}

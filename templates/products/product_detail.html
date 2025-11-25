@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - {{ product.category.name }} | Funcle 4x4 | Nairobi, Kenya{% endblock %}
+
+{% block meta_description %}{{ product.name }} - {{ product.description|truncatewords:25 }} Buy genuine Land Cruiser parts and camping gear from Funcle 4x4 in Nairobi, Kenya. Trusted autospares & adventure equipment.{% endblock %}
+
+{% block meta_keywords %}{{ product.name }}, {{ product.category.name }}, Land Cruiser parts, {{ product.sku }}, camping gear, Funcle 4x4{% endblock %}
+
+{% block og_title %}{{ product.name }} | Funcle 4x4{% endblock %}
+
+{% block og_description %}{{ product.description|truncatewords:20 }} - Shop {{ product.category.name }} at Funcle 4x4.{% endblock %}
+
+{% block canonical %}<link rel="canonical" href="https://funcle4x4.com/products/{{ product.id }}/">{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav class="breadcrumb-nav">
+    <div class="container">
+        <ol class="breadcrumb">
+            {% for crumb in breadcrumbs %}
+                {% if crumb.url %}
+                    <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.name }}</a></li>
+                {% else %}
+                    <li class="breadcrumb-item active">{{ crumb.name }}</li>
+                {% endif %}
+            {% endfor %}
+        </ol>
+    </div>
+</nav>
+
+<!-- Product Detail -->
+<section class="product-detail section-padding">
+    <div class="container">
+        <div class="product-detail-grid">
+            <!-- Images -->
+            <div class="product-images">
+                <div class="main-image" id="mainImage">
+                    {% if product.main_image %}
+                        <img src="{{ product.main_image.url }}" alt="{{ product.name }}" id="mainImageImg">
+                    {% else %}
+                        <div class="product-image-placeholder large">
+                            <i class="fas fa-cog fa-5x"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                {% if product_images %}
+                <div class="image-thumbnails">
+                    {% if product.main_image %}
+                    <div class="thumbnail active" onclick="changeImage('{{ product.main_image.url }}', this)">
+                        <img src="{{ product.main_image.url }}" alt="{{ product.name }}">
+                    </div>
+                    {% endif %}
+                    
+                    {% for image in product_images %}
+                    <div class="thumbnail" onclick="changeImage('{{ image.image.url }}', this)">
+                        <img src="{{ image.image.url }}" alt="{{ image.alt_text }}">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Product Info -->
+            <div class="product-detail-info">
+                <h1 class="product-detail-name">{{ product.name }}</h1>
+                
+                <div class="product-detail-meta">
+                    <span class="product-sku"><strong>SKU:</strong> {{ product.sku }}</span>
+                    <span class="product-category">
+                        <strong>Category:</strong> 
+                        <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>
+                    </span>
+                </div>
+                
+                <div class="product-badges">
+                    <span class="badge {{ product.get_condition_badge_class }}">
+                        {{ product.get_condition_display }}
+                    </span>
+                    <span class="badge {{ product.get_availability_badge_class }}">
+                        {{ product.get_availability_display }}
+                    </span>
+                    {% if product.is_featured %}
+                    <span class="badge badge-featured">Featured</span>
+                    {% endif %}
+                </div>
+                
+                <div class="product-price-section">
+                    <div class="product-price-large">{{ product.get_price_display }}</div>
+                    {% if not product.price %}
+                    <p class="price-note">Contact us for current pricing and availability</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Compatibility -->
+                {% if compatible_models %}
+                <div class="product-compatibility">
+                    <h3 class="compatibility-title">
+                        <i class="fas fa-car"></i> Compatible Models
+                    </h3>
+                    <div class="compatibility-list">
+                        {% for model in compatible_models %}
+                        <span class="compatibility-badge">{{ model.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Actions -->
+                <div class="product-actions-section">
+                    <a href="{% url 'contact:quote_request' %}?product={{ product.id }}" class="btn btn-primary btn-lg btn-block">
+                        <i class="fas fa-file-invoice"></i> Request Quote for This Part
+                    </a>
+                    
+                    <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'254712345678' }}?text=Hi, I'm interested in {{ product.name }} (SKU: {{ product.sku }})" 
+                       class="btn btn-whatsapp btn-lg btn-block" 
+                       target="_blank" 
+                       rel="noopener">
+                        <i class="fab fa-whatsapp"></i> Inquire via WhatsApp
+                    </a>
+                    
+                    <a href="{% url 'contact:contact' %}" class="btn btn-outline btn-lg btn-block">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                </div>
+                
+                <!-- Quick Info -->
+                <div class="product-quick-info">
+                    <div class="quick-info-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Quality Guaranteed</span>
+                    </div>
+                    <div class="quick-info-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Fast Delivery in Nairobi</span>
+                    </div>
+                    <div class="quick-info-item">
+                        <i class="fas fa-headset"></i>
+                        <span>Expert Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Product Details Tabs -->
+        <div class="product-tabs">
+            <div class="tabs-nav">
+                <button class="tab-link active" onclick="openTab(event, 'description')">
+                    Description
+                </button>
+                {% if product.specifications %}
+                <button class="tab-link" onclick="openTab(event, 'specifications')">
+                    Specifications
+                </button>
+                {% endif %}
+                {% if compatible_models %}
+                <button class="tab-link" onclick="openTab(event, 'compatibility')">
+                    Compatibility
+                </button>
+                {% endif %}
+            </div>
+            
+            <div class="tabs-content">
+                <div id="description" class="tab-pane active">
+                    <h3>Product Description</h3>
+                    <div class="description-text">
+                        {{ product.description|linebreaks }}
+                    </div>
+                </div>
+                
+                {% if product.specifications %}
+                <div id="specifications" class="tab-pane">
+                    <h3>Technical Specifications</h3>
+                    <table class="specifications-table">
+                        {% for key, value in product.specifications.items %}
+                        <tr>
+                            <th>{{ key }}</th>
+                            <td>{{ value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+                {% endif %}
+                
+                {% if compatible_models %}
+                <div id="compatibility" class="tab-pane">
+                    <h3>Compatible Land Cruiser Models</h3>
+                    <div class="compatibility-grid">
+                        {% for model in compatible_models %}
+                        <div class="compatibility-card">
+                            <h4>{{ model.full_name }}</h4>
+                            <p>{{ model.generation }}</p>
+                            {% if model.years %}
+                            <p class="model-years">{{ model.years }}</p>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Related Products -->
+        {% if related_products %}
+        <div class="related-products">
+            <h2 class="section-title">Related Parts</h2>
+            <div class="products-grid products-grid-sm">
+                {% for related in related_products %}
+                <div class="product-card">
+                    <a href="{{ related.get_absolute_url }}" class="product-card-link">
+                        <div class="product-image">
+                            {% if related.main_image %}
+                                <img src="{{ related.main_image.url }}" alt="{{ related.name }}" loading="lazy">
+                            {% else %}
+                                <div class="product-image-placeholder">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="product-info">
+                            <h3 class="product-name">{{ related.name }}</h3>
+                            <p class="product-category">{{ related.category.name }}</p>
+                            <div class="product-footer">
+                                <span class="product-price">{{ related.get_price_display }}</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function changeImage(imageSrc, thumbnail) {
+        document.getElementById('mainImageImg').src = imageSrc;
+        
+        // Update active thumbnail
+        document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+        thumbnail.classList.add('active');
+    }
+    
+    function openTab(evt, tabName) {
+        // Hide all tabs
+        const tabPanes = document.getElementsByClassName('tab-pane');
+        for (let i = 0; i < tabPanes.length; i++) {
+            tabPanes[i].classList.remove('active');
+        }
+        
+        // Remove active class from all buttons
+        const tabLinks = document.getElementsByClassName('tab-link');
+        for (let i = 0; i < tabLinks.length; i++) {
+            tabLinks[i].classList.remove('active');
+        }
+        
+        // Show current tab and mark button as active
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+</script>
+{% endblock %}

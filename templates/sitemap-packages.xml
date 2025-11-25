@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+    <!-- All Adventure Packages -->
+    {% for package in packages %}
+    <url>
+        <loc>https://funcle4x4.com/packages/{{ package.id }}/</loc>
+        <lastmod>{{ package.updated_at|date:"Y-m-d" }}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+        {% if package.image %}
+        <image:image>
+            <image:loc>https://funcle4x4.com{{ package.image.url }}</image:loc>
+            <image:title>{{ package.name }}</image:title>
+            <image:caption>{{ package.description|truncatewords:10 }}</image:caption>
+        </image:image>
+        {% endif %}
+    </url>
+    {% endfor %}
+
+</urlset>

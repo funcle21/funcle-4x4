@@ -1,0 +1,438 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if current_search %}Search: "{{ current_search }}" - {% endif %}
+    {% if current_category %}{{ current_category|title }} - {% endif %}
+    {% if current_type == 'parts' %}
+        Land Cruiser Parts & Autospares | Funcle 4x4 | Nairobi, Kenya
+    {% elif current_type == 'camping' %}
+        Camping Gear & Adventure Equipment | Funcle 4x4 | Kenya
+    {% else %}
+        All Products | Land Cruiser Parts & Camping Gear | Funcle 4x4
+    {% endif %}
+{% endblock %}
+
+{% block meta_description %}
+    {% if current_search %}
+        Search results for "{{ current_search }}" - Find genuine Land Cruiser parts, camping gear, and adventure equipment at Funcle 4x4.
+    {% elif current_type == 'parts' %}
+        Browse genuine OEM and certified aftermarket Land Cruiser parts at Funcle 4x4. Complete range of autospares for all Land Cruiser models in Nairobi, Kenya.
+    {% elif current_type == 'camping' %}
+        Premium camping gear and adventure equipment for your 4x4 expeditions. Shop quality camping equipment at Funcle 4x4 in Nairobi, Kenya.
+    {% else %}
+        Shop our complete catalog of Land Cruiser parts, camping gear, and adventure equipment. Your one-stop destination for 4x4 outfitting in Nairobi, Kenya.
+    {% endif %}
+{% endblock %}
+
+{% block meta_keywords %}
+    {% if current_search %}
+        {{ current_search }}, Land Cruiser parts, camping gear, 4x4 equipment
+    {% elif current_type == 'parts' %}
+        Land Cruiser parts, OEM parts, aftermarket parts, autospares, Toyota parts, 4x4 components
+    {% elif current_type == 'camping' %}
+        camping gear, adventure equipment, camping equipment, 4x4 camping, expedition gear
+    {% else %}
+        Land Cruiser parts, camping gear, 4x4 equipment, autospares, adventure packages
+    {% endif %}
+{% endblock %}
+
+{% block og_title %}
+    {% if current_search %}
+        Search: {{ current_search }} | Funcle 4x4 Products
+    {% elif current_type == 'parts' %}
+        Land Cruiser Parts & Autospares | Funcle 4x4
+    {% elif current_type == 'camping' %}
+        Premium Camping & Adventure Gear | Funcle 4x4
+    {% else %}
+        All Products | Funcle 4x4
+    {% endif %}
+{% endblock %}
+
+{% block og_description %}
+    {% if current_type == 'parts' %}
+        Genuine OEM and certified aftermarket Land Cruiser parts. Complete autospares for all models.
+    {% elif current_type == 'camping' %}
+        Premium camping gear and adventure equipment for your 4x4 expeditions.
+    {% else %}
+        Discover genuine Land Cruiser parts, premium camping gear, and adventure equipment.
+    {% endif %}
+{% endblock %}
+
+{% block canonical %}
+    {% if current_search %}
+        <link rel="canonical" href="https://funcle4x4.com/products/?q={{ current_search|urlencode }}">
+    {% elif current_category %}
+        <link rel="canonical" href="https://funcle4x4.com/products/?type={{ current_type }}&category={{ current_category|urlencode }}">
+    {% elif current_type == 'parts' %}
+        <link rel="canonical" href="https://funcle4x4.com/products/?type=parts">
+    {% elif current_type == 'camping' %}
+        <link rel="canonical" href="https://funcle4x4.com/products/?type=camping">
+    {% else %}
+        <link rel="canonical" href="https://funcle4x4.com/products/">
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header page-header-sm">
+    <div class="container">
+        <h1 class="page-title">
+            {% if current_type == 'parts' %}
+                Land Cruiser Parts
+            {% elif current_type == 'camping' %}
+                Camping & Adventure Gear
+            {% else %}
+                All Products
+            {% endif %}
+        </h1>
+        <p class="page-subtitle">
+            {% if results_count %}
+                Showing {{ results_count }} product{{ results_count|pluralize }}
+                {% if current_type == 'parts' %}
+                    - Genuine & Aftermarket Parts
+                {% elif current_type == 'camping' %}
+                    - Premium Camping & Adventure Equipment
+                {% endif %}
+            {% else %}
+                Browse our complete catalog
+            {% endif %}
+        </p>
+    </div>
+</section>
+
+<!-- Active Filters Display -->
+{% if current_type or current_category or current_search %}
+<section class="active-filters-section">
+    <div class="container">
+        <div class="active-filters">
+            <span class="active-filters-label">
+                <i class="fas fa-filter"></i> Active Filters:
+            </span>
+            <div class="filter-tags">
+                {% if current_type == 'parts' %}
+                <span class="filter-tag">
+                    <i class="fas fa-car"></i> Vehicle Parts
+                    <a href="{% url 'products:product_list' %}{% if current_category %}?category={{ current_category }}{% endif %}" class="filter-tag-remove">×</a>
+                </span>
+                {% elif current_type == 'camping' %}
+                <span class="filter-tag filter-tag-camping">
+                    <i class="fas fa-campground"></i> Camping Gear
+                    <a href="{% url 'products:product_list' %}{% if current_category %}?category={{ current_category }}{% endif %}" class="filter-tag-remove">×</a>
+                </span>
+                {% endif %}
+                
+                {% if current_category %}
+                <span class="filter-tag">
+                    <i class="fas fa-folder"></i> {{ current_category|title }}
+                    <a href="{% url 'products:product_list' %}?type={{ current_type }}" class="filter-tag-remove">×</a>
+                </span>
+                {% endif %}
+                
+                {% if current_search %}
+                <span class="filter-tag">
+                    <i class="fas fa-search"></i> "{{ current_search }}"
+                    <a href="{% url 'products:product_list' %}?type={{ current_type }}{% if current_category %}&category={{ current_category }}{% endif %}" class="filter-tag-remove">×</a>
+                </span>
+                {% endif %}
+                
+                <a href="{% url 'products:product_list' %}" class="btn btn-sm btn-outline">
+                    <i class="fas fa-times"></i> Clear All
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="products-listing section-padding">
+    <div class="container">
+        <div class="listing-layout">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+                <div class="filters-header">
+                    <h3 class="filters-title">Filters</h3>
+                    <button class="filters-close mobile-only" id="filtersClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form method="get" action="{% url 'products:product_list' %}" id="filtersForm">
+                    <!-- Search -->
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-search"></i> Search
+                        </label>
+                        <input 
+                            type="text" 
+                            name="q" 
+                            class="form-control" 
+                            placeholder="Search parts..." 
+                            value="{{ current_search }}"
+                        >
+                    </div>
+                    
+                    <!-- Categories -->
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-folder"></i> Category
+                        </label>
+                        <div class="filter-options">
+                            {% for category in categories %}
+                            <label class="filter-checkbox">
+                                <input 
+                                    type="radio" 
+                                    name="category" 
+                                    value="{{ category.slug }}"
+                                    {% if current_category == category.slug %}checked{% endif %}
+                                >
+                                <span>{{ category.name }}</span>
+                                <span class="filter-count">({{ category.product_count }})</span>
+                            </label>
+                            {% endfor %}
+                            {% if current_category %}
+                            <button type="button" class="filter-clear" onclick="clearFilter('category')">
+                                Clear Category
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Land Cruiser Models -->
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-car"></i> Land Cruiser Model
+                        </label>
+                        <div class="filter-options">
+                            {% for model in land_cruiser_models %}
+                            <label class="filter-checkbox">
+                                <input 
+                                    type="radio" 
+                                    name="model" 
+                                    value="{{ model.id }}"
+                                    {% if current_model == model.id|stringformat:"s" %}checked{% endif %}
+                                >
+                                <span>{{ model.name }} ({{ model.generation }})</span>
+                            </label>
+                            {% endfor %}
+                            {% if current_model %}
+                            <button type="button" class="filter-clear" onclick="clearFilter('model')">
+                                Clear Model
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Availability -->
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-box"></i> Availability
+                        </label>
+                        <div class="filter-options">
+                            {% for value, label in availability_choices %}
+                            <label class="filter-checkbox">
+                                <input 
+                                    type="radio" 
+                                    name="availability" 
+                                    value="{{ value }}"
+                                    {% if current_availability == value %}checked{% endif %}
+                                >
+                                <span>{{ label }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <!-- Condition -->
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-certificate"></i> Condition
+                        </label>
+                        <div class="filter-options">
+                            {% for value, label in condition_choices %}
+                            <label class="filter-checkbox">
+                                <input 
+                                    type="radio" 
+                                    name="condition" 
+                                    value="{{ value }}"
+                                    {% if current_condition == value %}checked{% endif %}
+                                >
+                                <span>{{ label }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-filter"></i> Apply Filters
+                    </button>
+                    
+                    {% if current_search or current_category or current_model or current_availability or current_condition %}
+                    <a href="{% url 'products:product_list' %}" class="btn btn-outline btn-block">
+                        <i class="fas fa-times"></i> Clear All Filters
+                    </a>
+                    {% endif %}
+                </form>
+            </aside>
+            
+            <!-- Main Content -->
+            <div class="listing-main">
+                <!-- Toolbar -->
+                <div class="listing-toolbar">
+                    <button class="filters-toggle mobile-only" id="filtersToggle">
+                        <i class="fas fa-filter"></i> Filters
+                    </button>
+                    
+                    <div class="listing-info">
+                        <span class="results-count">{{ results_count }} product{{ results_count|pluralize }}</span>
+                    </div>
+                    
+                    <div class="listing-sort">
+                        <label for="sortSelect">Sort by:</label>
+                        <select name="sort" id="sortSelect" class="form-control form-control-sm" onchange="applySort(this.value)">
+                            <option value="-created_at" {% if current_sort == "-created_at" %}selected{% endif %}>Newest First</option>
+                            <option value="created_at" {% if current_sort == "created_at" %}selected{% endif %}>Oldest First</option>
+                            <option value="name" {% if current_sort == "name" %}selected{% endif %}>Name (A-Z)</option>
+                            <option value="-name" {% if current_sort == "-name" %}selected{% endif %}>Name (Z-A)</option>
+                            <option value="price" {% if current_sort == "price" %}selected{% endif %}>Price (Low-High)</option>
+                            <option value="-price" {% if current_sort == "-price" %}selected{% endif %}>Price (High-Low)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                {% if products %}
+                <div class="products-grid">
+                    {% for product in products %}
+                    <div class="product-card">
+                        <a href="{{ product.get_absolute_url }}" class="product-card-link">
+                            <div class="product-image">
+                                {% if product.main_image %}
+                                    <img src="{{ product.main_image.url }}" alt="{{ product.name }}" loading="lazy">
+                                {% else %}
+                                    <div class="product-image-placeholder">
+                                        <i class="fas fa-cog"></i>
+                                    </div>
+                                {% endif %}
+                                
+                                {% if product.is_featured %}
+                                <span class="product-badge badge-featured">Featured</span>
+                                {% endif %}
+                                
+                                <!-- Product Type Badge -->
+                                {% if product.product_type == 'vehicle_part' %}
+                                <span class="product-badge badge-parts">
+                                    <i class="fas fa-car"></i> Vehicle Part
+                                </span>
+                                {% elif product.product_type == 'camping_gear' %}
+                                <span class="product-badge badge-camping">
+                                    <i class="fas fa-campground"></i> Camping
+                                </span>
+                                {% elif product.product_type == 'safari_gear' %}
+                                <span class="product-badge badge-safari">
+                                    <i class="fas fa-binoculars"></i> Safari
+                                </span>
+                                {% elif product.product_type == 'adventure_equipment' %}
+                                <span class="product-badge badge-adventure">
+                                    <i class="fas fa-mountain"></i> Adventure
+                                </span>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="product-info">
+                                <h3 class="product-name">{{ product.name }}</h3>
+                                <p class="product-category">{{ product.category.name }}</p>
+                                
+                                <div class="product-meta">
+                                    <span class="product-sku">SKU: {{ product.sku }}</span>
+                                    <span class="product-condition badge {{ product.get_condition_badge_class }}">
+                                        {{ product.get_condition_display|truncatewords:2 }}
+                                    </span>
+                                </div>
+                                
+                                <div class="product-footer">
+                                    <span class="product-price">{{ product.get_price_display }}</span>
+                                    <span class="product-availability badge {{ product.get_availability_badge_class }}">
+                                        {{ product.get_availability_display }}
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <div class="product-actions">
+                            <a href="{% url 'contact:quote_request' %}?product={{ product.id }}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-file-invoice"></i> Quote
+                            </a>
+                            <a href="{{ product.get_absolute_url }}" class="btn btn-sm btn-outline">
+                                <i class="fas fa-eye"></i> Details
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                {% if is_paginated %}
+                <div class="pagination-wrapper">
+                    <nav class="pagination">
+                        {% if page_obj.has_previous %}
+                            <a href="?page=1{% if current_search %}&q={{ current_search }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_model %}&model={{ current_model }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="pagination-link">
+                                <i class="fas fa-angle-double-left"></i>
+                            </a>
+                            <a href="?page={{ page_obj.previous_page_number }}{% if current_search %}&q={{ current_search }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_model %}&model={{ current_model }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="pagination-link">
+                                <i class="fas fa-angle-left"></i>
+                            </a>
+                        {% endif %}
+                        
+                        <span class="pagination-info">
+                            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+                        
+                        {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}{% if current_search %}&q={{ current_search }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_model %}&model={{ current_model }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="pagination-link">
+                                <i class="fas fa-angle-right"></i>
+                            </a>
+                            <a href="?page={{ page_obj.paginator.num_pages }}{% if current_search %}&q={{ current_search }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_model %}&model={{ current_model }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="pagination-link">
+                                <i class="fas fa-angle-double-right"></i>
+                            </a>
+                        {% endif %}
+                    </nav>
+                </div>
+                {% endif %}
+                
+                {% else %}
+                <!-- No Results -->
+                <div class="no-results">
+                    <div class="no-results-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="no-results-title">No Products Found</h3>
+                    <p class="no-results-text">
+                        Try adjusting your filters or search terms.
+                    </p>
+                    <a href="{% url 'products:product_list' %}" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> Clear Filters
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function applySort(sortValue) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('sort', sortValue);
+        window.location.href = url.toString();
+    }
+    
+    function clearFilter(filterName) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete(filterName);
+        window.location.href = url.toString();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Contact Us - Funcle 4x4 | Get in Touch | Nairobi, Kenya{% endblock %}
+
+{% block meta_description %}Contact Funcle 4x4 for genuine Land Cruiser parts, camping gear inquiries, and customer support. Reach out to our team in Nairobi, Kenya. Phone, email, and contact form available.{% endblock %}
+
+{% block meta_keywords %}contact Funcle 4x4, customer service, Land Cruiser support, parts inquiry, camping gear, Nairobi contact, phone, email{% endblock %}
+
+{% block og_title %}Contact Funcle 4x4 - Land Cruiser Parts Specialist{% endblock %}
+
+{% block og_description %}Get in touch with our team. Contact Funcle 4x4 for inquiries about Land Cruiser parts, camping gear, and adventure packages.{% endblock %}
+
+{% block canonical %}<link rel="canonical" href="https://funcle4x4.com/contact/">{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Contact Us</h1>
+        <p class="page-subtitle">We're here to help with your Land Cruiser parts needs</p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section section-padding">
+    <div class="container">
+        <div class="contact-layout">
+            <!-- Contact Form -->
+            <div class="contact-form-wrapper">
+                <h2 class="form-title">Send Us a Message</h2>
+                <p class="form-description">
+                    Fill out the form below and we'll get back to you as soon as possible.
+                </p>
+                
+                {% crispy form %}
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="contact-info-wrapper">
+                <h2 class="info-title">Get in Touch</h2>
+                
+                <div class="contact-methods">
+                    <!-- WhatsApp -->
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="method-details">
+                            <h3 class="method-title">WhatsApp</h3>
+                            <p class="method-text">Quick responses via WhatsApp</p>
+                            <a href="{{ whatsapp_link }}" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener">
+                                <i class="fab fa-whatsapp"></i> Chat Now
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="method-details">
+                            <h3 class="method-title">Phone</h3>
+                            <p class="method-text">{{ business_info.phone }}</p>
+                            <a href="tel:{{ business_info.phone }}" class="method-link">
+                                Call Us <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="method-details">
+                            <h3 class="method-title">Email</h3>
+                            <p class="method-text">{{ business_info.email }}</p>
+                            <a href="mailto:{{ business_info.email }}" class="method-link">
+                                Send Email <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="method-details">
+                            <h3 class="method-title">Location</h3>
+                            <p class="method-text">{{ business_info.address }}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Hours -->
+                    <div class="contact-method">
+                        <div class="method-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="method-details">
+                            <h3 class="method-title">Business Hours</h3>
+                            <p class="method-text">{{ business_info.hours }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Quote Link -->
+                <div class="quick-quote-card">
+                    <h3>Need a Quote?</h3>
+                    <p>Already know what parts you need? Request a quote directly.</p>
+                    <a href="{% url 'contact:quote_request' %}" class="btn btn-primary btn-block">
+                        <i class="fas fa-file-invoice"></i> Request Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

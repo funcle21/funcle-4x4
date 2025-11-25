@@ -1,0 +1,1201 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Adventure Packages - Funcle 4x4 | Curated Expedition Bundles in Kenya{% endblock %}
+
+{% block meta_description %}Explore expertly curated adventure packages from Funcle 4x4. Guided expeditions, camping trips, and 4x4 adventures across Kenya. Book your perfect adventure experience today.{% endblock %}
+
+{% block meta_keywords %}adventure packages, expedition bundles, 4x4 expeditions, Kenya adventure, camping packages, tour packages, Land Cruiser adventures, guided tours{% endblock %}
+
+{% block og_title %}Adventure Packages - Funcle 4x4 | Expedition Bundles{% endblock %}
+
+{% block og_description %}Discover expertly curated adventure packages for unforgettable 4x4 expeditions in Kenya. Browse guides, prices, and book your next adventure with Funcle 4x4.{% endblock %}
+
+{% block canonical %}<link rel="canonical" href="https://funcle4x4.com/packages/">{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Adventure Packages</h1>
+        <p class="page-subtitle">Expertly curated bundles for your perfect expedition</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="packages-section section-padding">
+    <div class="container">
+        <!-- Mobile Filter Toggle Button -->
+        <div class="mobile-filter-toggle">
+            <button id="toggleFilters" class="btn btn-outline btn-sm">
+                <i class="fas fa-sliders-h"></i> Filters
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </button>
+        </div>
+
+        <div class="packages-container">
+            <!-- Sidebar Filters -->
+            <aside class="packages-sidebar" id="filtersSidebar">
+                <button id="closeFilters" class="close-filters-btn" aria-label="Close filters">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="sidebar-filters">
+                    <!-- Search Filter -->
+                    <div class="filter-group">
+                        <h3 class="filter-title">Search Packages</h3>
+                        <form method="get" class="search-form">
+                            <div class="search-input-wrapper">
+                                <input 
+                                    type="text" 
+                                    name="q" 
+                                    placeholder="Search packages..." 
+                                    value="{{ current_search }}"
+                                    class="search-input"
+                                >
+                                <button type="submit" class="search-button">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="filter-group">
+                        <h3 class="filter-title">Price Range</h3>
+                        <form method="get" id="priceFilterForm" class="filter-form">
+                            <div class="price-inputs">
+                                <div class="price-input-group">
+                                    <label for="min_price">Min:</label>
+                                    <input 
+                                        type="number" 
+                                        id="min_price" 
+                                        name="min_price" 
+                                        placeholder="0"
+                                        value="{{ current_min_price }}"
+                                        class="price-input"
+                                        min="{{ min_price_available }}"
+                                        max="{{ max_price_available }}"
+                                    >
+                                </div>
+                                <div class="price-input-group">
+                                    <label for="max_price">Max:</label>
+                                    <input 
+                                        type="number" 
+                                        id="max_price" 
+                                        name="max_price" 
+                                        placeholder="100000"
+                                        value="{{ current_max_price }}"
+                                        class="price-input"
+                                        min="{{ min_price_available }}"
+                                        max="{{ max_price_available }}"
+                                    >
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-sm btn-primary w-100">Apply</button>
+                        </form>
+                        
+                        <!-- Price Range Slider -->
+                        <div class="price-range-slider">
+                            <input 
+                                type="range" 
+                                id="priceSlider" 
+                                min="{{ min_price_available }}" 
+                                max="{{ max_price_available }}" 
+                                value="{{ current_max_price }}"
+                                class="slider"
+                            >
+                            <div class="price-display">
+                                <span>KES {{ min_price_available|floatformat:0 }}</span>
+                                <span id="sliderValue">KES {{ current_max_price|default:max_price_available|floatformat:0 }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sort Filter -->
+                    <div class="filter-group">
+                        <h3 class="filter-title">Sort By</h3>
+                        <form method="get" class="filter-form">
+                            <select name="sort" class="filter-select" onchange="this.form.submit()">
+                                <option value="-is_featured" {% if current_sort == '-is_featured' %}selected{% endif %}>Featured First</option>
+                                <option value="name" {% if current_sort == 'name' %}selected{% endif %}>Name (A-Z)</option>
+                                <option value="-name" {% if current_sort == '-name' %}selected{% endif %}>Name (Z-A)</option>
+                                <option value="package_price" {% if current_sort == 'package_price' %}selected{% endif %}>Price (Low to High)</option>
+                                <option value="-package_price" {% if current_sort == '-package_price' %}selected{% endif %}>Price (High to Low)</option>
+                                <option value="-created_at" {% if current_sort == '-created_at' %}selected{% endif %}>Newest First</option>
+                            </select>
+                        </form>
+                    </div>
+
+                    <!-- Clear Filters Button -->
+                    {% if current_search or current_min_price or current_max_price %}
+                    <div class="filter-actions">
+                        <a href="{% url 'products:package_list' %}" class="btn btn-outline w-100">
+                            <i class="fas fa-times"></i> Clear All Filters
+                        </a>
+                    </div>
+                    {% endif %}
+
+                    <!-- Featured Packages Widget -->
+                    {% if featured_packages %}
+                    <div class="featured-widget">
+                        <h3 class="widget-title">Featured Packages</h3>
+                        <div class="featured-list">
+                            {% for pkg in featured_packages %}
+                            <a href="{{ pkg.get_absolute_url }}" class="featured-item">
+                                <div class="featured-badge">⭐ Featured</div>
+                                <h4 class="featured-name">{{ pkg.name }}</h4>
+                                <p class="featured-price">KES {{ pkg.package_price|floatformat:0 }}</p>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="packages-main">
+                <!-- Results Header -->
+                <div class="results-header">
+                    <h2 class="results-title">
+                        {% if current_search %}
+                            Search Results for "{{ current_search }}"
+                        {% else %}
+                            All Adventure Packages
+                        {% endif %}
+                    </h2>
+                    <p class="results-count">
+                        Showing {{ results_count }} package{% if results_count != 1 %}s{% endif %}
+                    </p>
+                </div>
+
+                <!-- Packages Grid -->
+                {% if packages %}
+                <div class="packages-grid">
+                    {% for package in packages %}
+                    <article class="package-card">
+                        {% if package.is_featured %}
+                        <div class="package-badge">
+                            <span class="badge-featured">⭐ Featured</span>
+                        </div>
+                        {% endif %}
+
+                        <!-- Package Image -->
+                        <div class="package-image-wrapper">
+                            {% if package.main_image %}
+                                <img src="{{ package.main_image.url }}" alt="{{ package.name }}" class="package-image">
+                            {% else %}
+                                <div class="package-image-placeholder">
+                                    <i class="fas fa-backpack"></i>
+                                </div>
+                            {% endif %}
+                            
+                            <!-- Savings Badge -->
+                            {% if package.get_savings_percentage > 0 %}
+                            <div class="savings-badge">
+                                Save {{ package.get_savings_percentage }}%
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Package Info -->
+                        <div class="package-info">
+                            <h3 class="package-name">{{ package.name }}</h3>
+                            
+                            {% if package.short_description %}
+                            <p class="package-description">{{ package.short_description }}</p>
+                            {% endif %}
+
+                            <!-- Package Features -->
+                            {% if package.features %}
+                            <div class="package-features">
+                                {% for feature in package.features|slice:":3" %}
+                                <div class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>{{ feature }}</span>
+                                </div>
+                                {% endfor %}
+                                {% if package.features|length > 3 %}
+                                <div class="feature-more">
+                                    +{{ package.features|length|add:"-3" }} more items
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+
+                            <!-- Package Pricing -->
+                            <div class="package-pricing">
+                                {% if package.get_savings > 0 %}
+                                <div class="price-row">
+                                    <span class="price-label">Regular Price:</span>
+                                    <span class="price-original">KES {{ package.regular_price|floatformat:0 }}</span>
+                                </div>
+                                {% endif %}
+                                <div class="price-row package-price-main">
+                                    <span class="price-label">Package Price:</span>
+                                    <span class="price-value">KES {{ package.package_price|floatformat:0 }}</span>
+                                </div>
+                                {% if package.get_savings > 0 %}
+                                <div class="price-row savings">
+                                    <span class="price-label">You Save:</span>
+                                    <span class="price-savings">KES {{ package.get_savings|floatformat:0 }}</span>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Products Count -->
+                            <div class="package-meta">
+                                <span class="meta-item">
+                                    <i class="fas fa-box"></i>
+                                    {{ package.products.count }} Items
+                                </span>
+                            </div>
+
+                            <!-- Package Actions -->
+                            <div class="package-actions">
+                                <a href="{{ package.get_absolute_url }}" class="btn btn-primary btn-block">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                                <a href="{% url 'contact:quote_request' %}" class="btn btn-outline btn-block">
+                                    <i class="fas fa-file-invoice"></i> Request Quote
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+
+                <!-- Pagination -->
+                {% if is_paginated %}
+                <nav class="pagination-wrapper">
+                    <ul class="pagination">
+                        {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1{% if current_search %}&q={{ current_search }}{% endif %}">
+                                <i class="fas fa-chevron-left"></i> First
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if current_search %}&q={{ current_search }}{% endif %}">
+                                Previous
+                            </a>
+                        </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ num }}</span>
+                            </li>
+                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}{% if current_search %}&q={{ current_search }}{% endif %}">{{ num }}</a>
+                            </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if current_search %}&q={{ current_search }}{% endif %}">
+                                Next
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if current_search %}&q={{ current_search }}{% endif %}">
+                                Last <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+
+                {% else %}
+                <!-- No Packages Found -->
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-inbox"></i>
+                    </div>
+                    <h3 class="empty-title">No Packages Found</h3>
+                    <p class="empty-message">
+                        {% if current_search %}
+                            No packages match your search criteria. Try adjusting your filters.
+                        {% else %}
+                            No packages available at the moment. Please check back soon!
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'products:package_list' %}" class="btn btn-primary">
+                        <i class="fas fa-redo"></i> View All Packages
+                    </a>
+                </div>
+                {% endif %}
+            </main>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="package-cta section-padding bg-light">
+    <div class="container">
+        <div class="cta-content text-center">
+            <h2 class="cta-title">Can't Find Your Perfect Package?</h2>
+            <p class="cta-description">
+                Our team can create a custom adventure package tailored to your specific needs and budget.
+            </p>
+            <a href="{% url 'contact:contact' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Price slider functionality
+    const priceSlider = document.getElementById('priceSlider');
+    const sliderValue = document.getElementById('sliderValue');
+    const maxPriceInput = document.getElementById('max_price');
+    
+    if (priceSlider && sliderValue) {
+        priceSlider.addEventListener('input', function() {
+            const value = this.value;
+            sliderValue.textContent = 'KES ' + parseInt(value).toLocaleString();
+            if (maxPriceInput) {
+                maxPriceInput.value = value;
+            }
+        });
+    }
+    
+    // Filter form auto-submit (optional - remove if not needed)
+    const filterSelects = document.querySelectorAll('.filter-select');
+    filterSelects.forEach(select => {
+        select.addEventListener('change', function() {
+            // Form submits automatically via onchange
+        });
+    });
+});
+</script>
+
+<style>
+    .packages-section {
+        background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+    }
+
+    .packages-container {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 2rem;
+    }
+
+    .packages-sidebar {
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar-filters {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-group {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .filter-group:last-child {
+        border-bottom: none;
+    }
+
+    .filter-title {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .search-form {
+        display: flex;
+    }
+
+    .search-input-wrapper {
+        display: flex;
+        gap: 0;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 0.7rem 1rem;
+        border: 2px solid #e9ecef;
+        border-radius: 8px 0 0 8px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: var(--color-toyota-red);
+        box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+    }
+
+    .search-button {
+        padding: 0.7rem 1.2rem;
+        background: var(--color-toyota-red);
+        color: white;
+        border: 2px solid var(--color-toyota-red);
+        border-radius: 0 8px 8px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .search-button:hover {
+        background: #b71c1c;
+    }
+
+    .price-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .price-input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .price-input-group label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #666;
+    }
+
+    .price-input {
+        padding: 0.6rem 0.8rem;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+
+    .price-input:focus {
+        outline: none;
+        border-color: var(--color-toyota-red);
+    }
+
+    .filter-select {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        background: white;
+        cursor: pointer;
+    }
+
+    .filter-select:focus {
+        outline: none;
+        border-color: var(--color-toyota-red);
+    }
+
+    .price-range-slider {
+        margin-top: 1rem;
+    }
+
+    .slider {
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        background: linear-gradient(to right, #ddd 0%, var(--color-toyota-red) 100%);
+        outline: none;
+        -webkit-appearance: none;
+    }
+
+    .slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--color-toyota-red);
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(211, 47, 47, 0.3);
+    }
+
+    .slider::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--color-toyota-red);
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 2px 8px rgba(211, 47, 47, 0.3);
+    }
+
+    .price-display {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 600;
+    }
+
+    .featured-widget {
+        background: linear-gradient(135deg, rgba(211, 47, 47, 0.05) 0%, rgba(211, 47, 47, 0.02) 100%);
+        border: 2px solid var(--color-toyota-red);
+        border-radius: 10px;
+        padding: 1.5rem;
+    }
+
+    .widget-title {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+    }
+
+    .featured-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .featured-item {
+        position: relative;
+        padding: 0.75rem;
+        background: white;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 1px solid #e9ecef;
+    }
+
+    .featured-item:hover {
+        box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+        transform: translateX(4px);
+    }
+
+    .featured-badge {
+        position: absolute;
+        top: -8px;
+        right: 8px;
+        font-size: 0.7rem;
+        background: var(--color-toyota-red);
+        color: white;
+        padding: 0.3rem 0.6rem;
+        border-radius: 12px;
+    }
+
+    .featured-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--color-primary-black);
+        margin-bottom: 0.3rem;
+    }
+
+    .featured-price {
+        font-size: 0.85rem;
+        color: var(--color-toyota-red);
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .filter-actions {
+        margin-top: 1rem;
+    }
+
+    .packages-main {
+        min-height: 400px;
+    }
+
+    .results-header {
+        margin-bottom: 2rem;
+    }
+
+    .results-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin-bottom: 0.5rem;
+    }
+
+    .results-count {
+        font-size: 0.95rem;
+        color: #666;
+        margin: 0;
+    }
+
+    .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .package-card {
+        background: white;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        position: relative;
+    }
+
+    .package-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        border-color: var(--color-toyota-red);
+    }
+
+    .package-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        z-index: 10;
+    }
+
+    .badge-featured {
+        background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+        color: #000;
+        padding: 0.6rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+    }
+
+    .package-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        background: #f0f0f0;
+    }
+
+    .package-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .package-card:hover .package-image {
+        transform: scale(1.08);
+    }
+
+    .package-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        font-size: 3rem;
+        color: #ccc;
+    }
+
+    .savings-badge {
+        position: absolute;
+        bottom: 1rem;
+        left: 1rem;
+        background: var(--color-toyota-red);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
+    }
+
+    .package-info {
+        padding: 1.5rem;
+    }
+
+    .package-name {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin: 0 0 0.5rem;
+        line-height: 1.3;
+    }
+
+    .package-description {
+        font-size: 0.9rem;
+        color: #666;
+        margin: 0 0 1rem;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .package-features {
+        background: #f9f9f9;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: #555;
+        margin-bottom: 0.4rem;
+    }
+
+    .feature-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .feature-item i {
+        color: #4caf50;
+        font-weight: bold;
+    }
+
+    .feature-more {
+        font-size: 0.8rem;
+        color: var(--color-toyota-red);
+        font-weight: 700;
+        margin-top: 0.5rem;
+    }
+
+    .package-pricing {
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: #fafafa;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .price-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .price-label {
+        color: #999;
+        font-weight: 600;
+    }
+
+    .price-original {
+        text-decoration: line-through;
+        color: #999;
+    }
+
+    .package-price-main .price-value {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: var(--color-toyota-red);
+    }
+
+    .price-savings {
+        color: #4caf50;
+        font-weight: 800;
+    }
+
+    .package-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        color: #666;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .meta-item i {
+        color: var(--color-toyota-red);
+    }
+
+    .package-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .btn-block {
+        width: 100%;
+        padding: 0.85rem;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 12px;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: #ddd;
+        margin-bottom: 1rem;
+    }
+
+    .empty-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-message {
+        font-size: 1rem;
+        color: #666;
+        margin-bottom: 1.5rem;
+    }
+
+    .pagination-wrapper {
+        margin-top: 3rem;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-wrap: wrap;
+    }
+
+    .page-item {
+        display: inline-block;
+    }
+
+    .page-link {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.6rem 1rem;
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        color: var(--color-primary-black);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .page-link:hover {
+        border-color: var(--color-toyota-red);
+        color: var(--color-toyota-red);
+    }
+
+    .page-item.active .page-link {
+        background: var(--color-toyota-red);
+        border-color: var(--color-toyota-red);
+        color: white;
+    }
+
+    .package-cta {
+        text-align: center;
+    }
+
+    .cta-title {
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: var(--color-primary-black);
+        margin-bottom: 0.75rem;
+    }
+
+    .cta-description {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .packages-container {
+            grid-template-columns: 1fr;
+        }
+
+        .packages-sidebar {
+            position: relative;
+            top: 0;
+        }
+
+        .packages-grid {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .packages-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .filter-title {
+            font-size: 0.9rem;
+        }
+
+        .package-name {
+            font-size: 1.1rem;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+        }
+
+        .cta-title {
+            font-size: 1.8rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .packages-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sidebar-filters {
+            padding: 1rem;
+        }
+
+        .price-inputs {
+            grid-template-columns: 1fr;
+        }
+
+        .package-image-wrapper {
+            height: 180px;
+        }
+
+        .package-info {
+            padding: 1rem;
+        }
+
+        .pagination {
+            gap: 0.3rem;
+        }
+
+        .page-link {
+            padding: 0.5rem 0.7rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    /* Mobile Filter Dropdown Styles */
+    .mobile-filter-toggle {
+        display: none;
+        margin-bottom: 1rem;
+    }
+
+    .mobile-filter-toggle button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        color: var(--color-primary-black);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-filter-toggle button:hover {
+        background-color: #e9ecef;
+        border-color: var(--color-toyota-red);
+    }
+
+    .toggle-icon {
+        transition: transform 0.3s ease;
+        margin-left: auto;
+    }
+
+    .mobile-filter-toggle button.active .toggle-icon {
+        transform: rotate(180deg);
+    }
+
+    .close-filters-btn {
+        display: none;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+        padding: 0.5rem;
+        transition: color 0.2s ease;
+        z-index: 1001;
+    }
+
+    .close-filters-btn:hover {
+        color: var(--color-toyota-red);
+    }
+
+    .filter-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+
+    .filter-overlay.active {
+        display: block;
+    }
+
+    /* Tablet and Mobile Responsive (768px and below) */
+    @media (max-width: 768px) {
+        .mobile-filter-toggle {
+            display: block;
+        }
+
+        .packages-container {
+            grid-template-columns: 1fr;
+        }
+
+        .packages-sidebar {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-height: 90vh;
+            width: 100%;
+            background-color: white;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            overflow-y: auto;
+            padding-top: 3rem;
+        }
+
+        .packages-sidebar.active {
+            display: block;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-filters-btn {
+            display: block;
+        }
+
+        .sidebar-filters {
+            padding: 1.5rem 1rem 2rem 1rem;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleFiltersBtn = document.getElementById('toggleFilters');
+    const closeFiltersBtn = document.getElementById('closeFilters');
+    const filtersSidebar = document.getElementById('filtersSidebar');
+    
+    // Create overlay element if on mobile
+    let overlay = null;
+    function createOverlay() {
+        if (!overlay && window.innerWidth <= 768) {
+            overlay = document.createElement('div');
+            overlay.className = 'filter-overlay';
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', closeFilters);
+        }
+    }
+
+    function openFilters() {
+        if (toggleFiltersBtn) {
+            toggleFiltersBtn.classList.add('active');
+        }
+        filtersSidebar.classList.add('active');
+        createOverlay();
+        if (overlay) {
+            overlay.classList.add('active');
+        }
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeFilters() {
+        if (toggleFiltersBtn) {
+            toggleFiltersBtn.classList.remove('active');
+        }
+        filtersSidebar.classList.remove('active');
+        if (overlay) {
+            overlay.classList.remove('active');
+        }
+        document.body.style.overflow = '';
+    }
+
+    // Toggle filters button click
+    if (toggleFiltersBtn) {
+        toggleFiltersBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (filtersSidebar.classList.contains('active')) {
+                closeFilters();
+            } else {
+                openFilters();
+            }
+        });
+    }
+
+    // Close filters button click
+    if (closeFiltersBtn) {
+        closeFiltersBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeFilters();
+        });
+    }
+
+    // Close filters when filter form is submitted
+    const filterForm = document.querySelector('.filter-form');
+    if (filterForm) {
+        filterForm.addEventListener('submit', function() {
+            closeFilters();
+        });
+    }
+
+    // Handle window resize - close filters on desktop
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            closeFilters();
+        }
+    });
+});
+</script>
+{% endblock %}

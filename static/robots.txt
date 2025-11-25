@@ -1,0 +1,33 @@
+# Funcle 4x4 - robots.txt
+# Search Engine Optimization Directives
+
+# Allow all bots
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /media/uploads/temp/
+Disallow: /*.pdf$
+Disallow: /search
+
+# Specific bot rules
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Specify sitemap location
+Sitemap: https://funcle4x4.com/sitemap.xml
+Sitemap: https://funcle4x4.com/sitemap-products.xml
+Sitemap: https://funcle4x4.com/sitemap-packages.xml
+
+# Prevent indexing of certain file types
+User-agent: *
+Disallow: *.jpg$
+Disallow: *.png$
+Disallow: *.gif$
+Disallow: *.pdf$

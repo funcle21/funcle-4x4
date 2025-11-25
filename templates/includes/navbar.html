@@ -1,0 +1,150 @@
+{% load static %}
+
+<nav class="navbar" id="mainNavbar">
+    <div class="container">
+        <div class="navbar-content">
+            <!-- Logo -->
+            <a href="{% url 'core:home' %}" class="navbar-brand">
+                <span class="brand-text">Funcle 4x4</span>
+                <span class="brand-tagline">Land Cruiser <br> Expedition</span>
+            </a>
+            
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+                <span class="toggle-bar"></span>
+                <span class="toggle-bar"></span>
+                <span class="toggle-bar"></span>
+            </button>
+            
+            <!-- Navigation Links -->
+            <div class="navbar-menu" id="navbarMenu">
+                <ul class="nav-links">
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a href="{% url 'core:home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    
+                    <!-- Products Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="{% url 'products:product_list' %}" class="nav-link {% if '/products/' in request.path %}active{% endif %}">
+                            <i class="fas fa-cogs"></i> Products <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </a>
+                        <div class="dropdown-menu mega-menu">
+                            <div class="mega-menu-content">
+                                <!-- Land Cruiser Parts Column -->
+                                <div class="mega-menu-column">
+                                    <h4 class="mega-menu-title">
+                                        <i class="fas fa-car"></i> Land Cruiser Parts
+                                    </h4>
+                                    <ul class="mega-menu-list">
+                                        <li><a href="{% url 'products:product_list' %}?type=parts&category=engine-parts">
+                                            <i class="fas fa-cog"></i> Engine Parts
+                                        </a></li>
+                                        <li><a href="{% url 'products:product_list' %}?type=parts&category=suspension-steering">
+                                            <i class="fas fa-car-side"></i> Suspension & Steering
+                                        </a></li>
+                                        <li><a href="{% url 'products:product_list' %}?type=parts&category=body-parts">
+                                            <i class="fas fa-car-crash"></i> Body Parts
+                                        </a></li>
+                                        <li><a href="{% url 'products:product_list' %}?type=parts" class="view-all">
+                                            <i class="fas fa-arrow-right"></i> View All Parts
+                                        </a></li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Camping & Adventure Column -->
+                                <div class="mega-menu-column">
+                                    <h4 class="mega-menu-title">
+                                        <i class="fas fa-campground"></i> Camping & Adventure
+                                    </h4>
+                                    <ul class="mega-menu-list">
+                                        <li><a href="{% url 'products:product_list' %}?type=camping&category=tents-shelters">
+                                            <i class="fas fa-campground"></i> Tents & Shelters
+                                        </a></li>
+                                        <li><a href="{% url 'products:product_list' %}?type=camping&category=sleeping-gear">
+                                            <i class="fas fa-bed"></i> Sleeping Gear
+                                        </a></li>
+                                        <li><a href="{% url 'products:product_list' %}?type=camping&category=cooking-equipment">
+                                            <i class="fas fa-utensils"></i> Cooking Equipment
+                                        </a></li>
+                                        <li><a href="{% url 'products:product_list' %}?type=camping&category=vehicle-mounted-gear">
+                                            <i class="fas fa-truck-pickup"></i> Vehicle Gear
+                                        </a></li>
+                                        <li><a href="{% url 'products:product_list' %}?type=camping&category=safari-wildlife-gear">
+                                            <i class="fas fa-binoculars"></i> Safari Gear
+                                        </a></li>
+                                        <li><a href="{% url 'products:product_list' %}?type=camping" class="view-all">
+                                            <i class="fas fa-arrow-right"></i> View All Camping Gear
+                                        </a></li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Featured Highlight -->
+                                <div class="mega-menu-column mega-menu-highlight">
+                                    <h4 class="mega-menu-title">
+                                        <i class="fas fa-star"></i> Featured
+                                    </h4>
+                                    <div class="highlight-content">
+                                        <div class="highlight-item">
+                                            <i class="fas fa-box-open highlight-icon"></i>
+                                            <h5>Adventure Packages</h5>
+                                            <p>Curated bundles with up to 15% savings</p>
+                                            <a href="{% url 'products:package_list' %}" class="btn btn-sm btn-primary">
+                                                Explore Packages
+                                            </a>
+                                        </div>
+                                        <div class="highlight-item">
+                                            <i class="fas fa-globe highlight-icon"></i>
+                                            <h5>External Expeditions</h5>
+                                            <p>International adventure tickets</p>
+                                            <a href="{% url 'products:expedition_list' %}" class="btn btn-sm btn-primary">
+                                                Book Tickets
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <!-- Adventure Packages (NEW) -->
+                    <li class="nav-item">
+                        <a href="{% url 'products:package_list' %}" class="nav-link {% if '/adventure-packages/' in request.path %}active{% endif %}">
+                            <i class="fas fa-box-open"></i> Adventure Packages
+                        </a>
+                    </li>
+                    
+                    <!-- Services -->
+                    <li class="nav-item">
+                        <a href="{% url 'core:services' %}" class="nav-link {% if request.path == '/services/' %}active{% endif %}">
+                            <i class="fas fa-wrench"></i> Services
+                        </a>
+                    </li>
+                    
+                    <!-- About -->
+                    <li class="nav-item">
+                        <a href="{% url 'core:about' %}" class="nav-link {% if request.path == '/about/' %}active{% endif %}">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                    </li>
+                    
+                    <!-- Contact -->
+                    <li class="nav-item">
+                        <a href="{% url 'contact:contact' %}" class="nav-link {% if request.path == '/contact/' %}active{% endif %}">
+                            <i class="fas fa-envelope"></i> Contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- CTA Button -->
+                <div class="navbar-cta">
+                    <a href="{% url 'contact:quote_request' %}" class="btn btn-primary">
+                        <i class="fas fa-file-invoice"></i> Request Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,531 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Services - Funcle 4x4 | Autospares, Camping Gear & Adventure Packages | Nairobi{% endblock %}
+
+{% block meta_description %}Explore Funcle 4x4 services: Genuine Toyota Land Cruiser autospares (OEM & certified), premium camping gear, and curated adventure packages. Complete 4x4 outfitter in Nairobi, Kenya.{% endblock %}
+
+{% block meta_keywords %}Land Cruiser autospares, OEM parts Kenya, camping equipment, adventure packages, 4x4 services, Land Cruiser maintenance, expedition packages, Nairobi{% endblock %}
+
+{% block og_title %}Our Services - Funcle 4x4 | Autospares & Adventure{% endblock %}
+
+{% block og_description %}Discover our three main service categories: Genuine autospares for Land Cruisers, premium camping gear, and expertly curated adventure packages for your next expedition.{% endblock %}
+
+{% block og_url %}https://funcle4x4.com/services/{% endblock %}
+
+{% block canonical %}<link rel="canonical" href="https://funcle4x4.com/services/">{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Our Complete Services</h1>
+        <p class="page-subtitle">Premium solutions for Land Cruiser enthusiasts and adventurers</p>
+    </div>
+</section>
+
+<!-- Services Overview Hero -->
+<section class="services-overview-section section-padding">
+    <div class="container">
+        <div class="overview-content">
+            <h2 class="overview-title">What We Offer</h2>
+            <p class="overview-description">
+                Funcle 4x4 is your complete destination for everything Land Cruiser. Whether you need genuine 
+                autospares to keep your vehicle running perfectly, premium camping gear for your expeditions, 
+                or curated adventure packages for unforgettable experiences, we have you covered.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Three Main Services Grid -->
+<section class="services-section section-padding">
+    <div class="container">
+        <div class="services-grid three-columns">
+            <!-- Service 1: Autospares -->
+            <div class="service-card autospares-service">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3 class="service-title">Autospares</h3>
+                </div>
+                
+                <div class="service-content">
+                    <p class="service-tagline">Genuine & Certified Parts</p>
+                    <p class="service-description">
+                        We supply genuine OEM and certified aftermarket parts for all Land Cruiser models. 
+                        From engine components to suspension systems, we ensure your vehicle maintains 
+                        its legendary reliability and performance.
+                    </p>
+                    
+                    <div class="service-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Genuine OEM Parts</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Certified Aftermarket</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Model-Specific Compatibility</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Fast Sourcing & Delivery</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-actions">
+                        <a href="{% url 'products:product_list_autospares' %}" class="btn btn-outline">
+                            <i class="fas fa-search"></i> Browse Autospares
+                        </a>
+                        <a href="{% url 'contact:quote_request' %}" class="btn btn-primary">
+                            <i class="fas fa-file-invoice"></i> Request Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service 2: Camping Gear -->
+            <div class="service-card camping-service">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-tent"></i>
+                    </div>
+                    <h3 class="service-title">Camping Gear</h3>
+                </div>
+                
+                <div class="service-content">
+                    <p class="service-tagline">Premium Equipment for Expeditions</p>
+                    <p class="service-description">
+                        Curated collection of high-quality camping and outdoor equipment. Everything you need 
+                        for comfortable, safe expeditions across Kenya's stunning landscapes—from tents and 
+                        sleeping systems to cooking equipment and survival gear.
+                    </p>
+                    
+                    <div class="service-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Premium Tents & Shelters</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Sleeping Systems</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Cooking & Food Prep</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Safety & Survival Gear</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-actions">
+                        <a href="{% url 'products:product_list_camping' %}" class="btn btn-outline">
+                            <i class="fas fa-search"></i> Browse Camping Gear
+                        </a>
+                        <a href="{% url 'contact:quote_request' %}" class="btn btn-primary">
+                            <i class="fas fa-file-invoice"></i> Request Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service 3: Adventure Packages -->
+            <div class="service-card adventure-service">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3 class="service-title">Adventure Packages</h3>
+                </div>
+                
+                <div class="service-content">
+                    <p class="service-tagline">Curated Expedition Bundles</p>
+                    <p class="service-description">
+                        Complete packages combining essential autospares and camping gear—everything you need 
+                        for worry-free adventures. Whether it's a weekend getaway or an epic expedition, our 
+                        curated bundles offer value and peace of mind.
+                    </p>
+                    
+                    <div class="service-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Complete Bundles</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Save up to 15%</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Customizable Options</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Expert Selection</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-actions">
+                        <a href="{% url 'products:package_list' %}" class="btn btn-outline">
+                            <i class="fas fa-search"></i> View Packages
+                        </a>
+                        <a href="{% url 'contact:quote_request' %}" class="btn btn-primary">
+                            <i class="fas fa-file-invoice"></i> Request Package
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Details: Autospares -->
+<section class="service-detail-section section-padding bg-light">
+    <div class="container">
+        <div class="detail-header">
+            <div class="detail-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+            <h2 class="detail-title">Autospares - Genuine Land Cruiser Parts</h2>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid two-columns">
+                <div class="detail-column">
+                    <h3 class="detail-subtitle">What We Supply</h3>
+                    <ul class="detail-list">
+                        <li><i class="fas fa-check"></i> Engine components & gaskets</li>
+                        <li><i class="fas fa-check"></i> Transmission & gearbox parts</li>
+                        <li><i class="fas fa-check"></i> Suspension & steering systems</li>
+                        <li><i class="fas fa-check"></i> Brake systems & components</li>
+                        <li><i class="fas fa-check"></i> Cooling & electrical systems</li>
+                        <li><i class="fas fa-check"></i> Filters, belts & maintenance items</li>
+                        <li><i class="fas fa-check"></i> Interior & exterior trim</li>
+                        <li><i class="fas fa-check"></i> Custom modifications & upgrades</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-column">
+                    <h3 class="detail-subtitle">Why Choose Our Autospares</h3>
+                    <ul class="detail-list">
+                        <li><i class="fas fa-star"></i> Authentic OEM parts from Toyota</li>
+                        <li><i class="fas fa-star"></i> Certified aftermarket alternatives</li>
+                        <li><i class="fas fa-star"></i> Model-specific compatibility guaranteed</li>
+                        <li><i class="fas fa-star"></i> Competitive pricing & bulk discounts</li>
+                        <li><i class="fas fa-star"></i> Fast sourcing & delivery in Nairobi</li>
+                        <li><i class="fas fa-star"></i> Expert technical guidance included</li>
+                        <li><i class="fas fa-star"></i> Warranty on applicable parts</li>
+                        <li><i class="fas fa-star"></i> Flexible payment options</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Details: Camping Gear -->
+<section class="service-detail-section section-padding">
+    <div class="container">
+        <div class="detail-header">
+            <div class="detail-icon">
+                <i class="fas fa-tent"></i>
+            </div>
+            <h2 class="detail-title">Camping Gear - Premium Outdoor Equipment</h2>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid two-columns">
+                <div class="detail-column">
+                    <h3 class="detail-subtitle">Our Product Categories</h3>
+                    <ul class="detail-list">
+                        <li><i class="fas fa-check"></i> Tents & shelter systems</li>
+                        <li><i class="fas fa-check"></i> Sleeping bags & mattresses</li>
+                        <li><i class="fas fa-check"></i> Camping furniture & accessories</li>
+                        <li><i class="fas fa-check"></i> Cooking stoves & equipment</li>
+                        <li><i class="fas fa-check"></i> Food storage & preparation</li>
+                        <li><i class="fas fa-check"></i> Water systems & purification</li>
+                        <li><i class="fas fa-check"></i> Lighting & power solutions</li>
+                        <li><i class="fas fa-check"></i> Safety & survival equipment</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-column">
+                    <h3 class="detail-subtitle">Camping Gear Benefits</h3>
+                    <ul class="detail-list">
+                        <li><i class="fas fa-star"></i> Premium quality brands & materials</li>
+                        <li><i class="fas fa-star"></i> Tested for African conditions</li>
+                        <li><i class="fas fa-star"></i> Lightweight & portable designs</li>
+                        <li><i class="fas fa-star"></i> Durability & weather resistance</li>
+                        <li><i class="fas fa-star"></i> Expert packing & transport advice</li>
+                        <li><i class="fas fa-star"></i> Maintenance & care support</li>
+                        <li><i class="fas fa-star"></i> Equipment rental options available</li>
+                        <li><i class="fas fa-star"></i> Replacement & upgrade assistance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Details: Adventure Packages -->
+<section class="service-detail-section section-padding bg-light">
+    <div class="container">
+        <div class="detail-header">
+            <div class="detail-icon">
+                <i class="fas fa-mountain"></i>
+            </div>
+            <h2 class="detail-title">Adventure Packages - Complete Expedition Solutions</h2>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid two-columns">
+                <div class="detail-column">
+                    <h3 class="detail-subtitle">Package Types</h3>
+                    <ul class="detail-list">
+                        <li><i class="fas fa-check"></i> Weekend Getaway Packages</li>
+                        <li><i class="fas fa-check"></i> Off-Road Expedition Bundles</li>
+                        <li><i class="fas fa-check"></i> Overland Adventure Kits</li>
+                        <li><i class="fas fa-check"></i> Safari Enthusiast Collections</li>
+                        <li><i class="fas fa-check"></i> Family Adventure Sets</li>
+                        <li><i class="fas fa-check"></i> Solo Traveler Essentials</li>
+                        <li><i class="fas fa-check"></i> Professional Explorer Kits</li>
+                        <li><i class="fas fa-check"></i> Customizable Combinations</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-column">
+                    <h3 class="detail-subtitle">Package Advantages</h3>
+                    <ul class="detail-list">
+                        <li><i class="fas fa-star"></i> Save up to 15% on bundles</li>
+                        <li><i class="fas fa-star"></i> Expert curation & selection</li>
+                        <li><i class="fas fa-star"></i> Vehicle & trip-specific options</li>
+                        <li><i class="fas fa-star"></i> All essentials in one purchase</li>
+                        <li><i class="fas fa-star"></i> Professional packing assistance</li>
+                        <li><i class="fas fa-star"></i> Pre-departure safety checks</li>
+                        <li><i class="fas fa-star"></i> Post-adventure support</li>
+                        <li><i class="fas fa-star"></i> Warranty & guarantees included</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How to Get Started -->
+<section class="how-it-works section-padding">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">How to Get Started</h2>
+            <p class="section-subtitle">Simple process to access our services</p>
+        </div>
+        
+        <div class="steps-timeline">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">Choose Your Service</h3>
+                    <p class="step-description">
+                        Select whether you need autospares, camping gear, or an adventure package. 
+                        Each has dedicated product pages for easy browsing.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">Browse & Select</h3>
+                    <p class="step-description">
+                        Explore our comprehensive catalog with filters by category, brand, price, 
+                        and Land Cruiser model compatibility.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">Request a Quote</h3>
+                    <p class="step-description">
+                        Submit your requirements with vehicle details and specifications. 
+                        Tell us what you're planning so we can provide the perfect solutions.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">Get Expert Guidance</h3>
+                    <p class="step-description">
+                        Our team will review your request and reach out within 24 hours with 
+                        competitive pricing, recommendations, and availability.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3 class="step-title">Confirm & Arrange Delivery</h3>
+                    <p class="step-description">
+                        Once you confirm your order, we'll prepare everything carefully and 
+                        arrange convenient collection or delivery in Nairobi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Why Funcle 4x4 -->
+<section class="why-funcle-section section-padding bg-light">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Why Choose Funcle 4x4?</h2>
+            <p class="section-subtitle">Experience the difference with our integrated approach</p>
+        </div>
+        
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h3 class="why-title">Complete Solutions</h3>
+                <p class="why-description">
+                    One-stop destination for all your Land Cruiser needs—autospares, camping gear, 
+                    and complete adventure packages in one place.
+                </p>
+            </div>
+            
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="why-title">Quality Guaranteed</h3>
+                <p class="why-description">
+                    Only authentic OEM parts, premium camping equipment, and expertly curated packages. 
+                    We stand behind everything we sell.
+                </p>
+            </div>
+            
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="why-title">Expert Team</h3>
+                <p class="why-description">
+                    Our passionate Land Cruiser and outdoor enthusiasts are here to provide personalized 
+                    guidance for your specific needs.
+                </p>
+            </div>
+            
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="why-title">Fast Service</h3>
+                <p class="why-description">
+                    Quick sourcing, efficient processing, and rapid delivery in Nairobi. 
+                    We respect your time and your plans.
+                </p>
+            </div>
+            
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-tag"></i>
+                </div>
+                <h3 class="why-title">Competitive Pricing</h3>
+                <p class="why-description">
+                    Fair prices, volume discounts, and package savings. We believe in delivering 
+                    value without compromising quality.
+                </p>
+            </div>
+            
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3 class="why-title">Customer Focused</h3>
+                <p class="why-description">
+                    Your satisfaction is our mission. Responsive support, flexible options, 
+                    and genuine care for your success.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Support Channels -->
+<section class="support-section section-padding">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">We're here to help you</p>
+        </div>
+        
+        <div class="support-channels">
+            <div class="support-channel">
+                <div class="support-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3 class="support-title">WhatsApp</h3>
+                <p class="support-description">Quick responses via WhatsApp</p>
+                <a href="https://wa.me/254712345678" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                    Chat Now
+                </a>
+            </div>
+            
+            <div class="support-channel">
+                <div class="support-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3 class="support-title">Phone</h3>
+                <p class="support-description">Speak with our team</p>
+                <a href="tel:+254712345678" class="btn btn-outline">
+                    Call Now
+                </a>
+            </div>
+            
+            <div class="support-channel">
+                <div class="support-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3 class="support-title">Email</h3>
+                <p class="support-description">Send us your inquiry</p>
+                <a href="{% url 'contact:contact' %}" class="btn btn-outline">
+                    Contact Form
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section section-padding">
+    <div class="container">
+        <div class="cta-content text-center">
+            <h2 class="cta-title">Ready to Get Started?</h2>
+            <p class="cta-description">
+                Browse our catalog or request a quote for specific parts today.
+            </p>
+            <div class="cta-buttons">
+                <a href="{% url 'products:product_list' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search"></i> Browse Parts
+                </a>
+                <a href="{% url 'contact:quote_request' %}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-file-invoice"></i> Request Quote
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

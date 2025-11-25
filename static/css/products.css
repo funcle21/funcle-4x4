@@ -1,0 +1,169 @@
+/* ========================================
+   PRODUCTS.CSS - Product-specific styles
+   ======================================== */
+
+/* ========================================
+   ACTIVE FILTERS SECTION
+   ======================================== */
+
+.active-filters-section {
+    background: #f8f9fa;
+    padding: 1rem 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.active-filters {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.active-filters-label {
+    font-weight: 600;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.active-filters-label i {
+    color: #d32f2f;
+}
+
+.filter-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 20px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+    color: #555;
+    transition: all 0.2s ease;
+}
+
+.filter-tag:hover {
+    border-color: #d32f2f;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filter-tag i {
+    color: #d32f2f;
+    font-size: 0.9rem;
+}
+
+.filter-tag-camping {
+    border-color: #2e7d32;
+}
+
+.filter-tag-camping i {
+    color: #2e7d32;
+}
+
+.filter-tag-camping:hover {
+    border-color: #2e7d32;
+}
+
+.filter-tag-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #dc3545;
+    color: white;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    margin-left: 0.25rem;
+    line-height: 1;
+}
+
+.filter-tag-remove:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .active-filters {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .active-filters-label {
+        width: 100%;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .filter-tags {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   PRODUCT TYPE BADGES
+   ======================================== */
+
+.badge-parts {
+    background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+    color: white;
+}
+
+.badge-camping {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    color: white;
+}
+
+.badge-safari {
+    background: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+    color: white;
+}
+
+.badge-adventure {
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    color: white;
+}
+
+.product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.product-badge i {
+    font-size: 0.8rem;
+}
+
+.badge-featured {
+    background: #ffc107;
+    color: #000;
+    top: 0.75rem;
+    right: 0.75rem;
+    left: auto;
+}

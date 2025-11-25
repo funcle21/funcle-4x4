@@ -1,0 +1,11 @@
+{% load static %}
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'254712345678' }}" 
+   class="whatsapp-floating-button" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="whatsapp-button-tooltip">Chat with us</span>
+</a>

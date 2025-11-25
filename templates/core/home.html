@@ -1,0 +1,543 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Funcle 4x4 - Toyota Land Cruiser Parts, Camping Gear & Adventure Packages | Nairobi, Kenya{% endblock %}
+
+{% block meta_description %}Funcle 4x4: Your complete destination for genuine Toyota Land Cruiser parts, premium camping gear, and expertly curated adventure packages in Nairobi, Kenya. Shop OEM & aftermarket parts, camping equipment, and book adventure expeditions.{% endblock %}
+
+{% block meta_keywords %}Land Cruiser parts, Toyota parts Kenya, 4x4 parts Nairobi, camping gear Kenya, adventure packages, Land Cruiser V8, TX, TZG, 4x4 expedition, Land Cruiser accessories{% endblock %}
+
+{% block og_title %}Funcle 4x4 - Complete Land Cruiser & Adventure Destination{% endblock %}
+
+{% block og_description %}Discover genuine Toyota Land Cruiser parts, premium camping gear, and unforgettable adventure packages. Your complete 4x4 outfitter in Nairobi, Kenya.{% endblock %}
+
+{% block og_type %}website{% endblock %}
+
+{% block og_url %}https://funcle4x4.com/{% endblock %}
+
+{% block canonical %}<link rel="canonical" href="https://funcle4x4.com/">{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Your Complete 4x4 Adventure Outfitter</h1>
+            <p class="hero-subtitle">
+                Land Cruiser Parts • Camping Gear • Adventure Equipment
+                <br>Everything you need for your next expedition, all in one place.
+            </p>
+            <div class="hero-cta">
+                <a href="{% url 'products:product_list' %}?type=parts" class="btn btn-primary btn-lg">
+                    <i class="fas fa-cog"></i> Shop Parts
+                </a>
+                <a href="{% url 'products:product_list' %}?type=camping" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-campground"></i> Shop Camping
+                </a>
+                <a href="{% url 'contact:quote_request' %}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-file-invoice"></i> Request Quote
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Value Propositions -->
+<section class="value-props-section section-padding">
+    <div class="container">
+        <div class="value-props-wrapper">
+            <div class="value-prop-one-stop">
+                <div class="value-icon-shopping">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3 class="value-heading-main">One-Stop Shopping</h3>
+                <p class="value-text-description">
+                    Service your Land Cruiser and gear up for your adventure all in one place. 
+                    From engine parts to camping tents - we have everything you need.
+                </p>
+            </div>
+            
+            <div class="value-prop-quality">
+                <div class="value-icon-certificate">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3 class="value-heading-main">Quality Guaranteed</h3>
+                <p class="value-text-description">
+                    Authentic OEM vehicle parts and premium camping gear tested for African conditions. 
+                    Every product meets our strict quality standards.
+                </p>
+            </div>
+            
+            <div class="value-prop-adventure">
+                <div class="value-icon-map">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h3 class="value-heading-main">Adventure Ready</h3>
+                <p class="value-text-description">
+                    Expert advice from experienced overlanders. We understand Kenya's terrain 
+                    and know what gear works best for your expeditions.
+                </p>
+            </div>
+            
+            <div class="value-prop-packages">
+                <div class="value-icon-tags">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h3 class="value-heading-main">Package Deals</h3>
+                <p class="value-text-description">
+                    Save with our curated adventure packages. Complete camping setups and 
+                    vehicle outfitting bundles at special discounted prices.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Shop by Category Section -->
+<section class="category-showcase section-padding">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">
+                From vehicle parts to camping gear - we've got everything for your adventure
+            </p>
+        </div>
+        
+        <div class="category-dual-grid">
+            <!-- Vehicle Parts -->
+            <div class="category-showcase-card parts-category" style="background-image: url('{% static 'images/bg-vehicle-parts.jpg' %}');">
+                <div class="category-showcase-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3 class="category-showcase-title">Land Cruiser Parts</h3>
+                <p class="category-showcase-description">
+                    Genuine OEM and quality aftermarket parts for all Land Cruiser models. 
+                    Engine components, suspension, body parts, and accessories.
+                </p>
+                <a href="{% url 'products:product_list' %}?type=parts" class="btn btn-primary">
+                    <i class="fas fa-cog"></i> Browse Parts
+                </a>
+            </div>
+            
+            <!-- Camping & Adventure -->
+            <div class="category-showcase-card camping-category" style="background-image: url('{% static 'images/bg-camping-adventure.jpg' %}');">
+                <div class="category-showcase-icon">
+                    <i class="fas fa-campground"></i>
+                </div>
+                <h3 class="category-showcase-title">Camping & Adventure Gear</h3>
+                <p class="category-showcase-description">
+                    Premium camping equipment, adventure gear, and safari supplies. 
+                    Tents, sleeping gear, cooking equipment, and recovery tools.
+                </p>
+                <a href="{% url 'products:product_list' %}?type=camping" class="btn btn-secondary">
+                    <i class="fas fa-campground"></i> Browse Camping Gear
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Adventure Packages -->
+{% if adventure_packages %}
+<section id="adventure-packages" class="adventure-packages-section section-padding">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Adventure Packages</h2>
+            <p class="section-subtitle">
+                Curated gear bundles for your next expedition - Save up to 15%
+            </p>
+        </div>
+    </div>
+    
+    <!-- Carousel at full width within section -->
+    <div class="packages-carousel-container">
+            <button class="carousel-nav-button carousel-nav-prev" onclick="slidePackages('prev')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <div class="packages-carousel-wrapper">
+                <div class="packages-carousel-track" id="packagesTrack">
+                    {% for package in adventure_packages %}
+                    <div class="package-carousel-item">
+                        <div class="package-premium-card" {% if package.image %}style="--bg-image: url('{{ package.image.url }}');"{% else %}style="--bg-image: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);"{% endif %}>
+                            
+                            <!-- Content Section - Right Side Overlay -->
+                            <div class="package-premium-content">
+                                <div class="package-tagline">
+                                    🚀 Complete Adventure Package
+                                </div>
+                                
+                                <div class="package-premium-header">
+                                    <div class="package-premium-icon">
+                                        <i class="fas fa-box-open"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="package-premium-name">{{ package.name }}</h3>
+                                        {% if package.get_savings_percentage > 0 %}
+                                        <span class="package-premium-savings">
+                                            ⭐ Save {{ package.get_savings_percentage }}%
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="package-premium-description">
+                                    {{ package.description }}
+                                </div>
+                                
+                                <div class="package-premium-items">
+                                    <div class="package-premium-items-header">
+                                        <i class="fas fa-list-check"></i>
+                                        <span>{{ package.products.count }} Items:</span>
+                                    </div>
+                                    <ul class="package-premium-list">
+                                        {% for product in package.products.all|slice:":5" %}
+                                        <li>
+                                            <i class="fas fa-check"></i>
+                                            {{ product.name }}
+                                        </li>
+                                        {% endfor %}
+                                        {% if package.products.count > 5 %}
+                                        <li class="package-more-items">
+                                            <i class="fas fa-plus"></i>
+                                            {{ package.products.count|add:"-5" }} more
+                                        </li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                                
+                                <div class="package-premium-pricing">
+                                    {% if package.get_savings > 0 %}
+                                    <div class="package-premium-regular-price">
+                                        Regular: <span class="price-strikethrough">KES {{ package.regular_price|floatformat:0 }}</span>
+                                    </div>
+                                    {% endif %}
+                                    <div class="package-premium-price">
+                                        <span class="package-price-label">Package Price:</span>
+                                        <span class="package-price-value">KES {{ package.package_price|floatformat:0 }}</span>
+                                    </div>
+                                    {% if package.get_savings > 0 %}
+                                    <div class="package-premium-savings-amount">
+                                        You Save: <strong>KES {{ package.get_savings|floatformat:0 }}</strong>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="package-premium-actions">
+                                    <a href="{% url 'contact:quote_request' %}" class="btn btn-primary btn-block">
+                                        <i class="fas fa-file-invoice"></i> Request Package Quote
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <button class="carousel-nav-button carousel-nav-next" onclick="slidePackages('next')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="package-customize-section">
+            <div class="package-customize-text">
+                <p>
+                    <i class="fas fa-info-circle"></i> 
+                    Packages can be customized to fit your specific adventure needs
+                </p>
+            </div>
+            <div class="package-view-all">
+                <a href="{% url 'products:package_list' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-arrow-right"></i> View All Adventure Packages
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Products -->
+{% if featured_products %}
+<section class="featured-products-section section-padding">
+    <div class="container">
+        <div class="featured-products-header">
+            <h2 class="featured-products-title">Featured Products</h2>
+            <p class="featured-products-subtitle">
+                Popular parts and gear for your Land Cruiser adventures
+            </p>
+        </div>
+        
+        <div class="featured-products-grid">
+            {% for product in featured_products %}
+            <div class="featured-product-card">
+                <a href="{{ product.get_absolute_url }}" class="product-card-link">
+                    <div class="featured-product-image-wrapper">
+                        {% if product.main_image %}
+                            <img src="{{ product.main_image.url }}" alt="{{ product.name }}" loading="lazy">
+                        {% else %}
+                            <div class="featured-product-placeholder">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                        {% endif %}
+                        
+                        {% if product.is_featured %}
+                        <div class="featured-badge-container">
+                            <span class="featured-product-badge">Featured</span>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Urgency Indicator for Low Stock -->
+                        {% if product.availability == "Limited Stock" %}
+                        <div class="product-urgency-badge">
+                            <span class="urgency-icon">⚡</span>
+                            <span class="urgency-text">Limited Stock</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="featured-product-info">
+                        <h3 class="featured-product-name">{{ product.name }}</h3>
+                        <p class="featured-product-category">{{ product.category.name }}</p>
+                        
+                        <div class="featured-product-meta">
+                            <span class="featured-product-sku">SKU: {{ product.sku }}</span>
+                            <span class="featured-product-condition badge {{ product.get_condition_badge_class }}">
+                                {{ product.get_condition_display }}
+                            </span>
+                        </div>
+                        
+                        <!-- Stock Level Indicator -->
+                        <div class="featured-product-stock-indicator">
+                            <div class="stock-bar-container">
+                                <div class="stock-bar" style="width: {% if product.availability == 'In Stock' %}100{% elif product.availability == 'Limited Stock' %}50{% elif product.availability == 'Pre-Order' %}25{% else %}0{% endif %}%;"></div>
+                            </div>
+                            <span class="stock-label {{ product.get_availability_badge_class }}">
+                                {% if product.availability == 'In Stock' %}✓ In Stock{% elif product.availability == 'Limited Stock' %}⚠ Limited{% elif product.availability == 'Pre-Order' %}📅 Pre-Order{% else %}❌ Out of Stock{% endif %}
+                            </span>
+                        </div>
+                        
+                        <div class="featured-product-footer">
+                            <span class="featured-product-price">{{ product.get_price_display }}</span>
+                            <span class="featured-product-availability badge {{ product.get_availability_badge_class }}">
+                                {{ product.get_availability_display }}
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <div class="featured-product-actions">
+                    <a href="{% url 'contact:quote_request' %}?product={{ product.id }}" class="btn btn-sm btn-primary">
+                        <i class="fas fa-file-invoice"></i> Request Quote
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="featured-products-footer">
+            <a href="{% url 'products:product_list' %}" class="btn btn-outline">
+                View All Products <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Land Cruiser Models -->
+{% if land_cruiser_models %}
+<section class="land-cruiser-models-section section-padding">
+    <div class="container">
+        <div class="models-section-header">
+            <h2 class="models-section-title">Shop by Land Cruiser Model</h2>
+            <p class="models-section-subtitle">
+                Find parts specifically for your Land Cruiser generation
+            </p>
+        </div>
+        
+        <div class="land-cruiser-models-grid">
+            {% for model in land_cruiser_models %}
+            <a href="{{ model.get_absolute_url }}" class="land-cruiser-model-card">
+                <div class="land-cruiser-model-image">
+                    {% if model.image %}
+                        <img src="{{ model.image.url }}" alt="{{ model.full_name }}" loading="lazy">
+                    {% else %}
+                        <div class="land-cruiser-model-placeholder">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Product Count Badge -->
+                    <div class="model-product-badge">
+                        <span class="badge-count">{{ model.product_count }}</span>
+                        <span class="badge-label">Items</span>
+                    </div>
+                </div>
+                
+                <div class="land-cruiser-model-details">
+                    <h3 class="land-cruiser-model-name">{{ model.name }}</h3>
+                    <p class="land-cruiser-model-generation">{{ model.generation }}</p>
+                    {% if model.years %}
+                    <p class="land-cruiser-model-years">{{ model.years }}</p>
+                    {% endif %}
+                    <span class="land-cruiser-model-link">
+                        View Parts <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Categories - Grouped into 3 Main Sections -->
+{% if categories %}
+<section class="browse-categories-section section-padding">
+    <div class="container">
+        <div class="browse-categories-header">
+            <h2 class="browse-categories-title">Browse by Category</h2>
+            <p class="browse-categories-subtitle">
+                Find exactly what you need for your Land Cruiser adventure
+            </p>
+        </div>
+        
+        <!-- Vehicle Parts Category Group -->
+        <div class="browse-categories-group">
+            <div class="browse-group-header">
+                <i class="fas fa-car"></i>
+                <div>
+                    <h3 class="browse-group-title">Vehicle Parts</h3>
+                    <p class="browse-group-description">Genuine OEM and aftermarket parts for all Land Cruiser models</p>
+                </div>
+            </div>
+            <div class="browse-categories-grid">
+                {% for category in categories %}
+                    {% if category.type == 'parts' or 'engine' in category.name.lower or 'suspension' in category.name.lower or 'brake' in category.name.lower or 'electrical' in category.name.lower or 'body' in category.name.lower %}
+                    <a href="{{ category.get_absolute_url }}" class="browse-category-card">
+                        <div class="browse-category-icon-wrapper">
+                            <i class="fas {{ category.icon|default:'fa-cog' }}"></i>
+                        </div>
+                        <h4 class="browse-category-name">{{ category.name }}</h4>
+                        
+                        <!-- Product Count Badge -->
+                        <div class="category-count-badge">
+                            <span class="count-number">{{ category.product_count }}</span>
+                            <span class="count-label">items</span>
+                        </div>
+                        
+                        {% if category.description %}
+                        <p class="browse-category-description">{{ category.description|truncatewords:15 }}</p>
+                        {% endif %}
+                    </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Adventure Gear Category Group -->
+        <div class="browse-categories-group">
+            <div class="browse-group-header">
+                <i class="fas fa-backpack"></i>
+                <div>
+                    <h3 class="browse-group-title">Adventure Gear</h3>
+                    <p class="browse-group-description">Premium camping equipment and outdoor adventure gear</p>
+                </div>
+            </div>
+            <div class="browse-categories-grid">
+                {% for category in categories %}
+                    {% if category.type == 'camping' or 'camping' in category.name.lower or 'tent' in category.name.lower or 'sleeping' in category.name.lower or 'gear' in category.name.lower %}
+                    <a href="{{ category.get_absolute_url }}" class="browse-category-card">
+                        <div class="browse-category-icon-wrapper">
+                            <i class="fas {{ category.icon|default:'fa-cog' }}"></i>
+                        </div>
+                        <h4 class="browse-category-name">{{ category.name }}</h4>
+                        
+                        <!-- Product Count Badge -->
+                        <div class="category-count-badge">
+                            <span class="count-number">{{ category.product_count }}</span>
+                            <span class="count-label">items</span>
+                        </div>
+                        
+                        {% if category.description %}
+                        <p class="browse-category-description">{{ category.description|truncatewords:15 }}</p>
+                        {% endif %}
+                    </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Adventure Packages & Event Tickets Category Group -->
+        <div class="browse-categories-group">
+            <div class="browse-group-header">
+                <i class="fas fa-mountain"></i>
+                <div>
+                    <h3 class="browse-group-title">Adventure Packages & Events</h3>
+                    <p class="browse-group-description">Curated expedition packages and event tickets worldwide</p>
+                </div>
+            </div>
+            <div class="browse-categories-grid browse-packages-grid">
+                <!-- Internal Adventure Packages -->
+                <a href="{% url 'products:package_list' %}" class="browse-category-card browse-category-featured">
+                    <div class="browse-category-icon-wrapper">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h4 class="browse-category-name">Adventure Packages</h4>
+                    
+                    <!-- Package Count Badge -->
+                    <div class="category-count-badge">
+                        <span class="count-number">{{ inventory_stats.packages_count }}</span>
+                        <span class="count-label">active</span>
+                    </div>
+                    
+                    <p class="browse-category-description">Complete gear bundles for your next expedition</p>
+                </a>
+                
+                <!-- External Expedition Tickets -->
+                <a href="{% url 'products:expedition_list' %}" class="browse-category-card browse-category-featured">
+                    <div class="browse-category-icon-wrapper">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h4 class="browse-category-name">Expedition Tickets</h4>
+                    
+                    <!-- Expedition Count Badge -->
+                    <div class="category-count-badge">
+                        <span class="count-number">{{ inventory_stats.expeditions_count }}</span>
+                        <span class="count-label">available</span>
+                    </div>
+                    
+                    <p class="browse-category-description">Book expeditions from providers worldwide</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section class="cta-section section-padding">
+    <div class="container">
+        <div class="cta-content text-center">
+            <h2 class="cta-title">Ready to Upgrade Your Land Cruiser?</h2>
+            <p class="cta-description">
+                Get a quote for your parts today. Our team will respond within 24 hours 
+                with competitive pricing and availability.
+            </p>
+            <div class="cta-buttons">
+                <a href="{% url 'contact:quote_request' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-file-invoice"></i> Request a Quote
+                </a>
+                <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'254712345678' }}" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

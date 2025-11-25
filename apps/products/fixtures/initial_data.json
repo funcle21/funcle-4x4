@@ -1,0 +1,233 @@
+[
+  {
+    "model": "products.category",
+    "pk": 1,
+    "fields": {
+      "name": "Engine Parts",
+      "slug": "engine-parts",
+      "description": "Complete range of engine components and performance parts",
+      "icon": "fa-engine",
+      "order": 1,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 2,
+    "fields": {
+      "name": "Suspension & Steering",
+      "slug": "suspension-steering",
+      "description": "Suspension components, shocks, and steering parts",
+      "icon": "fa-cogs",
+      "order": 2,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 3,
+    "fields": {
+      "name": "Body Parts",
+      "slug": "body-parts",
+      "description": "Body panels, lights, and exterior components",
+      "icon": "fa-car-side",
+      "order": 3,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.landcruisermodel",
+    "pk": 1,
+    "fields": {
+      "name": "TX",
+      "full_name": "Land Cruiser TX",
+      "generation": "100 Series",
+      "years": "1998-2007",
+      "description": "Reliable and robust Land Cruiser model",
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.landcruisermodel",
+    "pk": 2,
+    "fields": {
+      "name": "V8",
+      "full_name": "Land Cruiser V8",
+      "generation": "200 Series",
+      "years": "2008-2021",
+      "description": "Powerful V8 engine Land Cruiser",
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.landcruisermodel",
+    "pk": 3,
+    "fields": {
+      "name": "TZG",
+      "full_name": "Land Cruiser TZG",
+      "generation": "80 Series",
+      "years": "1990-1997",
+      "description": "Classic and durable Land Cruiser",
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.landcruisermodel",
+    "pk": 4,
+    "fields": {
+      "name": "70 Series",
+      "full_name": "Land Cruiser 70 Series",
+      "generation": "70 Series",
+      "years": "1984-Present",
+      "description": "Workhorse Land Cruiser series",
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 1,
+    "fields": {
+      "name": "Engine Oil Filter",
+      "slug": "engine-oil-filter",
+      "sku": "EOL-001",
+      "category": 1,
+      "description": "Genuine Toyota oil filter for optimal engine performance and protection. Fits most Land Cruiser models.",
+      "specifications": {
+        "Type": "Spin-on",
+        "Thread Size": "3/4-16 UNF",
+        "Gasket OD": "72mm",
+        "Height": "88mm"
+      },
+      "condition": "new_oem",
+      "price": "1500.00",
+      "availability": "in_stock",
+      "is_featured": true,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 2,
+    "fields": {
+      "name": "Front Shock Absorber Set",
+      "slug": "front-shock-absorber-set",
+      "sku": "FSA-002",
+      "category": 2,
+      "description": "Heavy-duty front shock absorbers designed for off-road performance. Pair (left and right).",
+      "specifications": {
+        "Type": "Gas-charged",
+        "Extended Length": "520mm",
+        "Compressed Length": "340mm",
+        "Diameter": "46mm"
+      },
+      "condition": "new_aftermarket",
+      "price": "18500.00",
+      "availability": "in_stock",
+      "is_featured": true,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 3,
+    "fields": {
+      "name": "Headlight Assembly - Left",
+      "slug": "headlight-assembly-left",
+      "sku": "HLA-003",
+      "category": 3,
+      "description": "OEM quality headlight assembly for left side. Crystal clear lens for optimal visibility.",
+      "specifications": {
+        "Side": "Left (Driver)",
+        "Bulb Type": "H4",
+        "Voltage": "12V",
+        "Material": "Polycarbonate lens"
+      },
+      "condition": "new_oem",
+      "price": "12800.00",
+      "availability": "on_order",
+      "is_featured": true,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 4,
+    "fields": {
+      "name": "Air Filter Element",
+      "slug": "air-filter-element",
+      "sku": "AFE-004",
+      "category": 1,
+      "description": "High-flow air filter for improved engine breathing. Washable and reusable.",
+      "specifications": {
+        "Type": "Panel filter",
+        "Length": "280mm",
+        "Width": "210mm",
+        "Height": "50mm"
+      },
+      "condition": "new_aftermarket",
+      "price": "2800.00",
+      "availability": "in_stock",
+      "is_featured": false,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 5,
+    "fields": {
+      "name": "Timing Belt Kit",
+      "slug": "timing-belt-kit",
+      "sku": "TBK-005",
+      "category": 1,
+      "description": "Complete timing belt replacement kit including belt, tensioner, and pulleys.",
+      "specifications": {
+        "Kit Includes": "Belt, Tensioner, Idler Pulley, Water Pump",
+        "Compatibility": "1HD-FTE engine"
+      },
+      "condition": "new_oem",
+      "availability": "quote_only",
+      "is_featured": true,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 6,
+    "fields": {
+      "name": "Suspension Bushings Set",
+      "slug": "suspension-bushings-set",
+      "sku": "SBS-006",
+      "category": 2,
+      "description": "Polyurethane suspension bushings for improved handling and durability.",
+      "specifications": {
+        "Material": "Polyurethane",
+        "Hardness": "90A Shore",
+        "Set Includes": "Front and rear bushings"
+      },
+      "condition": "new_aftermarket",
+      "price": "8500.00",
+      "availability": "in_stock",
+      "is_featured": false,
+      "is_active": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  }
+]

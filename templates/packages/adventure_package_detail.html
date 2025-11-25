@@ -1,0 +1,1299 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ package.name }} - Adventure Packages | Funcle 4x4{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs">
+    <div class="container">
+        <ul class="breadcrumb-list">
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><a href="{% url 'products:package_list' %}">Adventure Packages</a></li>
+            <li><span>{{ package.name }}</span></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Package Detail Section -->
+<section class="package-detail-section section-padding">
+    <div class="container">
+        <div class="detail-wrapper">
+            <!-- Main Content -->
+            <div class="detail-main">
+                <!-- Header with Images -->
+                <div class="detail-header">
+                    <div class="main-image-wrapper">
+                        {% if package.main_image %}
+                            <img src="{{ package.main_image.url }}" alt="{{ package.name }}" class="main-image" id="mainImage">
+                        {% else %}
+                            <div class="main-image-placeholder">
+                                <i class="fas fa-backpack"></i>
+                            </div>
+                        {% endif %}
+                        
+                        {% if package.is_featured %}
+                        <div class="featured-badge-large">
+                            <span>⭐ Featured</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Gallery Thumbnails -->
+                    {% if package.gallery_images %}
+                    <div class="gallery-thumbnails">
+                        {% if package.main_image %}
+                        <div class="thumbnail active" onclick="changeImage(this)">
+                            <img src="{{ package.main_image.url }}" alt="{{ package.name }}">
+                        </div>
+                        {% endif %}
+                        {% for img in package.gallery_images %}
+                        <div class="thumbnail" onclick="changeImage(this)">
+                            <img src="{{ img.url }}" alt="{{ package.name }} - {{ forloop.counter }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Package Information -->
+                <div class="detail-info">
+                    <!-- Title & Price -->
+                    <div class="info-header">
+                        <h1 class="package-detail-title">{{ package.name }}</h1>
+                        
+                        <div class="price-section">
+                            {% if package.get_savings > 0 %}
+                            <div class="price-row">
+                                <span class="label">Regular Price:</span>
+                                <span class="original-price">KES {{ package.regular_price|floatformat:0 }}</span>
+                            </div>
+                            {% endif %}
+                            <div class="price-row main-price">
+                                <span class="label">Package Price:</span>
+                                <span class="price-value">KES {{ package.package_price|floatformat:0 }}</span>
+                            </div>
+                            {% if package.get_savings > 0 %}
+                            <div class="price-row savings-row">
+                                <span class="label">Save:</span>
+                                <span class="savings-value">KES {{ package.get_savings|floatformat:0 }} ({{ package.get_savings_percentage }}%)</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="quick-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-cube"></i>
+                                <span>{{ package.products.count }} items included</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-list"></i>
+                                <span>Complete package</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-shipping-fast"></i>
+                                <span>Ready to ship</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    {% if package.description %}
+                    <div class="detail-section">
+                        <h2 class="section-title">Package Overview</h2>
+                        <div class="description-content">
+                            {{ package.description|linebreaks }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Short Description -->
+                    {% if package.short_description %}
+                    <div class="highlight-box">
+                        <p class="highlight-text">{{ package.short_description }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Features -->
+                    {% if package.features %}
+                    <div class="detail-section">
+                        <h2 class="section-title">Package Features</h2>
+                        <div class="features-grid">
+                            {% for feature in package.features %}
+                            <div class="feature-box">
+                                <i class="fas fa-check-circle"></i>
+                                <span>{{ feature }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Inclusions & Exclusions -->
+                    <div class="detail-section">
+                        <h2 class="section-title">What's Included</h2>
+                        <div class="inclusions-grid">
+                            {% if package.inclusions %}
+                            <div class="inclusion-box included">
+                                <h4 class="inclusion-title">
+                                    <i class="fas fa-check"></i> Included
+                                </h4>
+                                <ul class="inclusion-list">
+                                    {% for item in package.inclusions %}
+                                    <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+
+                            {% if package.exclusions %}
+                            <div class="inclusion-box excluded">
+                                <h4 class="inclusion-title">
+                                    <i class="fas fa-times"></i> Not Included
+                                </h4>
+                                <ul class="inclusion-list">
+                                    {% for item in package.exclusions %}
+                                    <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Products in Package -->
+                    {% if package.products.all %}
+                    <div class="detail-section">
+                        <h2 class="section-title">Package Contents</h2>
+                        <div class="products-list">
+                            {% for product in package.products.all %}
+                            <div class="package-product-item">
+                                <!-- Product Image -->
+                                <div class="product-thumb">
+                                    {% if product.image %}
+                                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                                    {% else %}
+                                        <div class="product-thumb-placeholder">
+                                            <i class="fas fa-cube"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Product Info -->
+                                <div class="product-details">
+                                    <h4 class="product-name">{{ product.name }}</h4>
+                                    <p class="product-category">
+                                        <i class="fas fa-tag"></i>
+                                        {% if product.category %}
+                                            {{ product.category.name }}
+                                        {% endif %}
+                                    </p>
+                                    {% if product.description %}
+                                    <p class="product-description">
+                                        {{ product.description|truncatewords:20 }}
+                                    </p>
+                                    {% endif %}
+
+                                    <!-- Product Meta -->
+                                    <div class="product-meta">
+                                        {% if product.sku %}
+                                        <span class="meta-badge">SKU: {{ product.sku }}</span>
+                                        {% endif %}
+                                        {% if product.condition %}
+                                        <span class="meta-badge">{{ product.get_condition_display }}</span>
+                                        {% endif %}
+                                    </div>
+
+                                    <!-- Product Price -->
+                                    <div class="product-price">
+                                        <span class="price">KES {{ product.price|floatformat:2 }}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Product Actions -->
+                                <div class="product-actions">
+                                    <a href="{{ product.get_absolute_url }}" class="btn btn-sm btn-outline">
+                                        View Details
+                                    </a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- CTA Section -->
+                    <div class="detail-cta">
+                        <a href="{% url 'contact:quote_request' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-file-invoice-dollar"></i> Request Quote
+                        </a>
+                        <a href="{% url 'contact:contact' %}" class="btn btn-outline btn-lg">
+                            <i class="fas fa-phone"></i> Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="detail-sidebar">
+                <!-- Price Summary Card -->
+                <div class="summary-card">
+                    <h3 class="card-title">Order Summary</h3>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Base Price:</span>
+                        <span class="summary-value">KES {{ package.package_price|floatformat:0 }}</span>
+                    </div>
+
+                    {% if package.get_savings > 0 %}
+                    <div class="summary-item savings">
+                        <span class="summary-label">You Save:</span>
+                        <span class="summary-value">KES {{ package.get_savings|floatformat:0 }}</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-item total">
+                        <span class="summary-label">Total:</span>
+                        <span class="summary-value">KES {{ package.package_price|floatformat:0 }}</span>
+                    </div>
+
+                    <button onclick="requestQuote()" class="btn btn-primary w-100" style="margin-top: 1rem;">
+                        <i class="fas fa-shopping-cart"></i> Add to Quote
+                    </button>
+                </div>
+
+                <!-- Package Details Card -->
+                <div class="summary-card">
+                    <h3 class="card-title">Package Details</h3>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            <i class="fas fa-box"></i> Items Included:
+                        </span>
+                        <span class="detail-value">{{ package.products.count }}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            <i class="fas fa-check-circle"></i> Status:
+                        </span>
+                        <span class="detail-value">
+                            {% if package.is_active %}
+                                <span class="badge badge-success">Available</span>
+                            {% else %}
+                                <span class="badge badge-danger">Unavailable</span>
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    {% if package.created_at %}
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            <i class="fas fa-calendar"></i> Added:
+                        </span>
+                        <span class="detail-value">{{ package.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Related Packages -->
+                {% if related_packages %}
+                <div class="summary-card">
+                    <h3 class="card-title">Related Packages</h3>
+                    <div class="related-packages">
+                        {% for related in related_packages|slice:":3" %}
+                        <a href="{{ related.get_absolute_url }}" class="related-item">
+                            <div class="related-image">
+                                {% if related.main_image %}
+                                    <img src="{{ related.main_image.url }}" alt="{{ related.name }}">
+                                {% else %}
+                                    <div class="related-placeholder">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="related-info">
+                                <h5 class="related-name">{{ related.name|truncatewords:3 }}</h5>
+                                <p class="related-price">KES {{ related.package_price|floatformat:0 }}</p>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'products:package_list' %}" class="btn btn-outline btn-sm w-100" style="margin-top: 1rem;">
+                        View All Packages
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- Support Card -->
+                <div class="summary-card support-card">
+                    <h3 class="card-title">Need Help?</h3>
+                    <p class="support-text">
+                        Have questions about this package? Our team is here to help!
+                    </p>
+                    <div class="support-links">
+                        <a href="{% url 'contact:contact' %}" class="support-link">
+                            <i class="fas fa-envelope"></i> Email Us
+                        </a>
+                        <a href="https://wa.me/254700000000" class="support-link" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- Recommendation Section -->
+{% if related_packages %}
+<section class="recommendation-section section-padding bg-light">
+    <div class="container">
+        <h2 class="section-heading text-center">You Might Also Like</h2>
+        <div class="recommendation-grid">
+            {% for pkg in related_packages|slice:":3" %}
+            <article class="rec-card">
+                <div class="rec-image">
+                    {% if pkg.main_image %}
+                        <img src="{{ pkg.main_image.url }}" alt="{{ pkg.name }}">
+                    {% else %}
+                        <div class="rec-placeholder">
+                            <i class="fas fa-backpack"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="rec-content">
+                    <h4 class="rec-name">{{ pkg.name }}</h4>
+                    <p class="rec-price">KES {{ pkg.package_price|floatformat:0 }}</p>
+                    <a href="{{ pkg.get_absolute_url }}" class="btn btn-sm btn-primary">View Package</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<style>
+    /* Breadcrumbs */
+    .breadcrumbs {
+        background: #f9f9f9;
+        border-bottom: 1px solid #e9ecef;
+        padding: 1rem 0;
+    }
+
+    .breadcrumb-list {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+    }
+
+    .breadcrumb-list li {
+        display: flex;
+        align-items: center;
+    }
+
+    .breadcrumb-list li:not(:last-child)::after {
+        content: '/';
+        margin-left: 1rem;
+        color: #ccc;
+    }
+
+    .breadcrumb-list a {
+        color: var(--color-toyota-red);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .breadcrumb-list a:hover {
+        text-decoration: underline;
+    }
+
+    .breadcrumb-list span {
+        color: #666;
+        font-weight: 600;
+    }
+
+    /* Detail Wrapper */
+    .detail-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 3rem;
+    }
+
+    /* Header with Images */
+    .detail-header {
+        margin-bottom: 2rem;
+    }
+
+    .main-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 500px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #f5f5f5;
+        margin-bottom: 1rem;
+    }
+
+    .main-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .main-image-wrapper:hover .main-image {
+        transform: scale(1.05);
+    }
+
+    .main-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        font-size: 5rem;
+        color: #ccc;
+    }
+
+    .featured-badge-large {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+        color: #000;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 900;
+        box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
+    }
+
+    .gallery-thumbnails {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        padding: 0.5rem 0;
+    }
+
+    .thumbnail {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 3px solid #e9ecef;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+
+    .thumbnail:hover {
+        border-color: var(--color-toyota-red);
+    }
+
+    .thumbnail.active {
+        border-color: var(--color-toyota-red);
+        box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+    }
+
+    .thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Detail Info */
+    .detail-info {
+        background: white;
+        border-radius: 14px;
+        padding: 2rem;
+    }
+
+    .info-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .package-detail-title {
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: var(--color-primary-black);
+        margin: 0 0 1.5rem;
+        line-height: 1.2;
+    }
+
+    .price-section {
+        background: linear-gradient(135deg, #f9f9f9 0%, #f5f5f5 100%);
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .price-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .price-row.main-price {
+        border-top: 2px solid #e9ecef;
+        border-bottom: 2px solid #e9ecef;
+        padding: 1rem 0;
+        margin: 1rem 0;
+    }
+
+    .price-row.main-price .price-value {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: var(--color-toyota-red);
+    }
+
+    .price-row.savings-row .savings-value {
+        color: #4caf50;
+        font-weight: 800;
+    }
+
+    .original-price {
+        text-decoration: line-through;
+        color: #999;
+    }
+
+    .label {
+        color: #666;
+        font-weight: 600;
+    }
+
+    .price-value,
+    .savings-value,
+    .original-price {
+        font-weight: 700;
+    }
+
+    .quick-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        background: #f9f9f9;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .stat-item i {
+        color: var(--color-toyota-red);
+        font-size: 1.2rem;
+    }
+
+    /* Detail Sections */
+    .detail-section {
+        margin: 2rem 0;
+        padding: 0;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin: 0 0 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .description-content {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        text-align: justify;
+    }
+
+    .highlight-box {
+        background: linear-gradient(135deg, rgba(211, 47, 47, 0.08) 0%, rgba(211, 47, 47, 0.03) 100%);
+        border-left: 4px solid var(--color-toyota-red);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .highlight-text {
+        font-size: 1rem;
+        color: var(--color-primary-black);
+        margin: 0;
+        line-height: 1.6;
+        font-weight: 600;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .feature-box {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        background: #f9f9f9;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    .feature-box i {
+        color: #4caf50;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .inclusions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .inclusion-box {
+        border-radius: 10px;
+        padding: 1.5rem;
+    }
+
+    .included {
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.08) 0%, rgba(76, 175, 80, 0.03) 100%);
+        border: 2px solid rgba(76, 175, 80, 0.3);
+    }
+
+    .excluded {
+        background: linear-gradient(135deg, rgba(244, 67, 54, 0.08) 0%, rgba(244, 67, 54, 0.03) 100%);
+        border: 2px solid rgba(244, 67, 54, 0.3);
+    }
+
+    .inclusion-title {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin: 0 0 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .included .inclusion-title {
+        color: #2e7d32;
+    }
+
+    .excluded .inclusion-title {
+        color: #c62828;
+    }
+
+    .inclusion-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .inclusion-list li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        color: #555;
+        font-size: 0.9rem;
+        position: relative;
+    }
+
+    .inclusion-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #4caf50;
+        font-weight: bold;
+    }
+
+    /* Products List */
+    .products-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .package-product-item {
+        display: flex;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        background: #f9f9f9;
+        border-radius: 10px;
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    .package-product-item:hover {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        border-color: var(--color-toyota-red);
+    }
+
+    .product-thumb {
+        width: 150px;
+        height: 150px;
+        border-radius: 8px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: white;
+    }
+
+    .product-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-thumb-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+        color: #aaa;
+        font-size: 2rem;
+    }
+
+    .product-details {
+        flex: 1;
+    }
+
+    .product-name {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin: 0 0 0.5rem;
+    }
+
+    .product-category {
+        font-size: 0.85rem;
+        color: var(--color-toyota-red);
+        margin: 0 0 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .product-description {
+        font-size: 0.9rem;
+        color: #666;
+        margin: 0 0 0.75rem;
+        line-height: 1.5;
+    }
+
+    .product-meta {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.75rem;
+    }
+
+    .meta-badge {
+        display: inline-block;
+        background: white;
+        border: 1px solid #ddd;
+        padding: 0.3rem 0.7rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #555;
+    }
+
+    .product-price {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .product-price .price {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: var(--color-toyota-red);
+    }
+
+    .product-actions {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.5rem;
+    }
+
+    .btn-sm {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    /* Detail CTA */
+    .detail-cta {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 2px solid #f0f0f0;
+    }
+
+    .btn-lg {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 800;
+        flex: 1;
+    }
+
+    /* Sidebar */
+    .detail-sidebar {
+        position: sticky;
+        top: 20px;
+        height: fit-content;
+    }
+
+    .summary-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin: 0 0 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .summary-item:last-of-type {
+        border-bottom: none;
+    }
+
+    .summary-label {
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 600;
+    }
+
+    .summary-value {
+        font-size: 0.95rem;
+        color: var(--color-primary-black);
+        font-weight: 700;
+    }
+
+    .summary-item.savings .summary-value {
+        color: #4caf50;
+    }
+
+    .summary-item.total {
+        background: #f9f9f9;
+        padding: 1rem;
+        border-radius: 8px;
+        border: none;
+        margin-top: 0.5rem;
+    }
+
+    .summary-item.total .summary-value {
+        font-size: 1.3rem;
+        color: var(--color-toyota-red);
+    }
+
+    .summary-divider {
+        height: 2px;
+        background: #f0f0f0;
+        margin: 1rem 0;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 0.9rem;
+    }
+
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        color: #666;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .detail-label i {
+        color: var(--color-toyota-red);
+    }
+
+    .detail-value {
+        font-weight: 700;
+        color: var(--color-primary-black);
+    }
+
+    .badge {
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .badge-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .badge-danger {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    /* Related Packages */
+    .related-packages {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .related-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f9f9f9;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 1px solid #e9ecef;
+    }
+
+    .related-item:hover {
+        background: white;
+        box-shadow: 0 4px 12px rgba(211, 47, 47, 0.1);
+        border-color: var(--color-toyota-red);
+    }
+
+    .related-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 6px;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .related-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .related-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e0e0e0;
+        color: #aaa;
+    }
+
+    .related-info {
+        flex: 1;
+    }
+
+    .related-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--color-primary-black);
+        margin: 0;
+    }
+
+    .related-price {
+        font-size: 1rem;
+        color: var(--color-toyota-red);
+        font-weight: 900;
+        margin: 0.3rem 0 0;
+    }
+
+    /* Support Card */
+    .support-card {
+        background: linear-gradient(135deg, rgba(211, 47, 47, 0.08) 0%, rgba(211, 47, 47, 0.03) 100%);
+        border: 2px solid var(--color-toyota-red);
+    }
+
+    .support-text {
+        font-size: 0.9rem;
+        color: #555;
+        margin: 0 0 1rem;
+        line-height: 1.5;
+    }
+
+    .support-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .support-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        background: white;
+        border-radius: 6px;
+        text-decoration: none;
+        color: var(--color-primary-black);
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        border: 1px solid #e9ecef;
+    }
+
+    .support-link:hover {
+        background: var(--color-toyota-red);
+        color: white;
+        border-color: var(--color-toyota-red);
+    }
+
+    .support-link i {
+        font-size: 1.1rem;
+    }
+
+    /* Recommendation Section */
+    .recommendation-section {
+        background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+    }
+
+    .section-heading {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--color-primary-black);
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .recommendation-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+
+    .rec-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+        border: 2px solid transparent;
+    }
+
+    .rec-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        border-color: var(--color-toyota-red);
+    }
+
+    .rec-image {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        background: #f0f0f0;
+    }
+
+    .rec-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .rec-card:hover .rec-image img {
+        transform: scale(1.08);
+    }
+
+    .rec-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+        color: #aaa;
+        font-size: 2.5rem;
+    }
+
+    .rec-content {
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .rec-name {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--color-primary-black);
+        margin: 0 0 0.5rem;
+    }
+
+    .rec-price {
+        font-size: 1.3rem;
+        color: var(--color-toyota-red);
+        font-weight: 900;
+        margin: 0.5rem 0;
+    }
+
+    .w-100 {
+        width: 100%;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .bg-light {
+        background: #f9f9f9;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .detail-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-sidebar {
+            position: relative;
+            top: 0;
+        }
+
+        .quick-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .inclusions-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .recommendation-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .main-image-wrapper {
+            height: 350px;
+        }
+
+        .package-detail-title {
+            font-size: 1.8rem;
+        }
+
+        .detail-cta {
+            flex-direction: column;
+        }
+
+        .recommendation-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .breadcrumb-list {
+            font-size: 0.8rem;
+        }
+
+        .main-image-wrapper {
+            height: 280px;
+        }
+
+        .gallery-thumbnails {
+            gap: 0.5rem;
+        }
+
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+        }
+
+        .detail-info {
+            padding: 1rem;
+        }
+
+        .package-detail-title {
+            font-size: 1.5rem;
+        }
+
+        .price-section {
+            padding: 1rem;
+        }
+
+        .product-thumb {
+            width: 120px;
+            height: 120px;
+        }
+
+        .quick-stats {
+            gap: 0.5rem;
+        }
+
+        .stat-item {
+            font-size: 0.8rem;
+            padding: 0.5rem;
+        }
+    }
+</style>
+
+<script>
+function changeImage(element) {
+    const mainImage = document.getElementById('mainImage');
+    const src = element.querySelector('img').src;
+    mainImage.src = src;
+    
+    // Update active thumbnail
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.classList.remove('active');
+    });
+    element.classList.add('active');
+}
+
+function requestQuote() {
+    const packageName = '{{ package.name }}';
+    // Redirect to quote request page with package info
+    window.location.href = `{% url 'contact:quote_request' %}?package=${encodeURIComponent(packageName)}`;
+}
+</script>
+{% endblock %}

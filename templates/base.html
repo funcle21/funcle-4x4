@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary Meta Tags - SEO -->
+    <meta name="description" content="{% block meta_description %}Funcle 4x4 - Your trusted source for genuine Toyota Land Cruiser parts in Nairobi, Kenya. OEM and aftermarket parts for all Land Cruiser models. Premium camping gear & adventure packages.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}Land Cruiser parts, Toyota parts Kenya, 4x4 parts Nairobi, Land Cruiser V8, TX, TZG, camping gear, adventure packages, 4x4 expedition{% endblock %}">
+    <meta name="author" content="Funcle 4x4">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph Meta Tags - Social Sharing -->
+    <meta property="og:site_name" content="Funcle 4x4">
+    <meta property="og:title" content="{% block og_title %}Funcle 4x4 - Land Cruiser Parts Specialist{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Genuine Toyota Land Cruiser parts, camping gear & adventure packages in Nairobi, Kenya{% endblock %}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}https://funcle4x4.com{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://funcle4x4.com{% static 'images/funcle-og-image.jpg' %}{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_KE">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}Funcle 4x4 - Land Cruiser Parts Specialist{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Genuine Toyota Land Cruiser parts, camping gear & adventure packages in Nairobi, Kenya{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}https://funcle4x4.com{% static 'images/funcle-og-image.jpg' %}{% endblock %}">
+    
+    <!-- Canonical URL - Prevents Duplicate Content Issues -->
+    {% block canonical %}<link rel="canonical" href="https://funcle4x4.com">{% endblock %}
+    
+    <!-- Mobile/Web App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Funcle 4x4">
+    <meta name="theme-color" content="#C41E3A">
+    
+    <!-- Page Title -->
+    <title>{% block title %}Funcle 4x4 - Land Cruiser Parts Specialist{% endblock %}</title>
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    
+    <!-- Preconnect to External Resources -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-wD6WsAR2H3ZNT6sHJBJUGa5U9yD5bN1bOlM4VZBkLQNbhqCqBHl3RUJKAhgbNxZ1CxBvpOjJ6P7YPXVmRNLQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- Custom CSS with Version Control -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=7.0">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=7.0">
+    <link rel="stylesheet" href="{% static 'css/products.css' %}?v=7.0">
+    <link rel="stylesheet" href="{% static 'css/homepage.css' %}?v=7.0">
+    <link rel="stylesheet" href="{% static 'css/services.css' %}?v=7.0">
+    <link rel="stylesheet" href="{% static 'css/utilities.css' %}?v=7.0">
+    
+    <!-- Structured Data - JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Funcle 4x4",
+        "url": "https://funcle4x4.com",
+        "logo": "https://funcle4x4.com{% static 'images/funcle-logo.png' %}",
+        "description": "Genuine Toyota Land Cruiser parts, camping gear & adventure packages in Nairobi, Kenya",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+254-XXX-XXXX",
+            "contactType": "Customer Service"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Your Street Address",
+            "addressLocality": "Nairobi",
+            "addressRegion": "Nairobi",
+            "postalCode": "00100",
+            "addressCountry": "KE"
+        },
+        "sameAs": [
+            "https://www.facebook.com/funcle4x4",
+            "https://www.instagram.com/funcle4x4",
+            "https://www.twitter.com/funcle4x4",
+            "https://www.youtube.com/@funcle4x4"
+        ]
+    }
+    </script>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'includes/navbar.html' %}
+    
+    <!-- Messages -->
+    {% include 'includes/messages.html' %}
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    {% include 'includes/footer.html' %}
+    
+    <!-- WhatsApp Floating Button -->
+    {% include 'includes/whatsapp_button.html' %}
+    
+    <!-- JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
