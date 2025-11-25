@@ -12,6 +12,13 @@ Professional catalog website with quote request system for Toyota Land Cruiser &
 - **Admin Dashboard**: Full product and order management
 - **SEO Optimized**: Meta tags, semantic HTML, and accessibility features
 - **Production Ready**: Security hardened, optimized for deployment
+- **🆕 Inventory Optimization System**: Smart product positioning with visibility scoring (0-100 scale)
+- **🆕 Smart Featured Products**: Automatically selected based on availability, popularity, and ratings
+- **🆕 Urgency Indicators**: Visual badges for limited stock items with animations
+- **🆕 Stock Level Visualization**: Progress bars showing product availability
+- **🆕 Product Count Badges**: Category and model availability at a glance
+- **🆕 Inventory Dashboard**: Analytics and monitoring tools for staff
+- **🆕 Management Commands**: Automated inventory reporting and health checks
 
 ## 🛠️ Technology Stack
 
@@ -236,31 +243,50 @@ Access at: `/admin/`
 
 ## 📚 Usage Guide
 
-### Adding Products
+### Inventory Optimization System
 
-1. Log into admin panel
-2. Navigate to Products > Products > Add Product
-3. Fill in required fields:
-   - Name, SKU, Category
-   - Description, Condition, Price
-   - Select compatible models
-   - Upload main image
-4. Mark as "Featured" for homepage display
-5. Save
+The application includes an advanced inventory positioning system that automatically optimizes product visibility based on multiple factors.
 
-### Managing Quotes
+#### Visibility Score Calculation
 
-1. View quote requests in admin under Contact > Quote Requests
-2. Each quote shows:
-   - Customer info
-   - Vehicle model
-   - Requested items with quantities
-   - Status (New, In Progress, Quoted, Closed)
-3. Update status as you process requests
+Each product receives a visibility score (0-100) based on:
+- **Featured Status** (100 points): Is the product marked as featured?
+- **Stock Availability** (50 points): In stock vs. on order vs. quote only vs. out of stock
+- **Popularity** (30 points): Sales count and view metrics
+- **Ratings** (50 points): Product rating from customers
+- **Urgency** (20 points): Low stock alerts
 
-### Email Notifications
+Formula: `(featured*100 + stock*50 + popularity*30 + rating*50 + urgency*20) / 250 * 100`
 
-Quote requests and contact messages trigger email notifications to the admin email configured in settings.
+#### Featured Products Display
+
+The homepage automatically displays:
+- **6 Featured Products** - Highest visibility scores
+- **Urgency Badges** - "⚡ Limited Stock" for urgent items
+- **Stock Indicators** - Progress bars showing availability
+- **Stock Labels** - ✓ In Stock, ⚠ Limited, 📅 Pre-Order, ❌ Out of Stock
+
+#### Management Commands
+
+```bash
+# View inventory health report
+python manage.py inventory_report
+
+# Export report to JSON
+python manage.py inventory_report --export
+```
+
+#### Dashboard Access
+
+Staff can monitor inventory through:
+- Admin dashboard for detailed product management
+- Inventory report commands for health checks
+- Visual indicators on the homepage for quick assessment
+
+For detailed inventory documentation, see:
+- `INVENTORY_OPTIMIZATION_GUIDE.md` - Complete API reference
+- `INVENTORY_QUICK_REFERENCE.md` - Quick start guide
+- `INVENTORY_IMPLEMENTATION_COMPLETE.md` - Technical details
 
 ## 🎨 Customization
 
