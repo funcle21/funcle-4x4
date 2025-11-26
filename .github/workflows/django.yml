@@ -1,0 +1,83 @@
+name: Django Tests & Code Quality
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: funcle_4x4_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.13'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest pytest-cov pytest-django flake8
+    
+    - name: Lint with flake8
+      run: |
+        # Stop the build if there are Python syntax errors or undefined names
+        flake8 apps/ --count --select=E9,F63,F7,F82 --show-source --statistics
+        # Exit-zero treats all errors as warnings
+        flake8 apps/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+    
+    - name: Run Django tests
+      env:
+        DEBUG: False
+        DATABASE_URL: postgresql://postgres:postgres@localhost:5432/funcle_4x4_test
+        SECRET_KEY: test-secret-key-do-not-use-in-production
+      run: |
+        python manage.py test
+    
+    - name: Test coverage
+      run: |
+        pytest --cov=apps --cov-report=xml --cov-report=html
+
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.13'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Check migrations
+      run: |
+        python manage.py makemigrations --check --dry-run
+    
+    - name: Collect static files
+      run: |
+        python manage.py collectstatic --noinput --verbosity 0

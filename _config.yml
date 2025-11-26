@@ -1,0 +1,74 @@
+# GitHub Pages & Jekyll Configuration
+# This file tells GitHub Pages how to build and deploy the site
+
+# Site Settings
+title: "Funcle 4x4"
+description: "Land Cruiser Parts, Camping Gear & Adventure Packages"
+url: "https://funcle21.github.io"
+baseurl: "/funcle-4x4"
+
+# Repository
+repository: funcle21/funcle-4x4
+
+# Build Settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:categories/:year/:month/:day/:title/
+
+# Exclude files from GitHub Pages processing
+exclude:
+  - .github
+  - .gitignore
+  - .env
+  - .env.example
+  - .nojekyll
+  - venv/
+  - env/
+  - 4x4/
+  - node_modules/
+  - apps/
+  - funcle_4x4/
+  - templates/
+  - static/
+  - media/
+  - manage.py
+  - requirements.txt
+  - runtime.txt
+  - Procfile
+  - README.md
+  - GITHUB_SETUP.md
+  - DEPLOYMENT.md
+  - "*.py"
+
+# Plugins
+plugins:
+  - jekyll-github-metadata
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Theme
+theme: jekyll-theme-primer
+
+# Author information
+author:
+  name: Jonathan Ondicho
+  email: ondicho.jonathan21@students.dkut.ac.ke
+  twitter: funcle21
+
+# Social settings
+social:
+  name: Funcle 4x4
+  links:
+    - https://github.com/funcle21/funcle-4x4
+    - https://www.linkedin.com/in/jonathan-ondicho
+    - https://twitter.com/funcle21
+
+# Keep files
+keep_files:
+  - CNAME
+
+# Safe mode
+safe: true
+
+# Incremental build
+incremental: true

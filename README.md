@@ -309,17 +309,62 @@ Replace text logo in `templates/includes/navbar.html` with an image:
 <img src="{% static 'images/logo.png' %}" alt="Funcle 4x4">
 ```
 
+## 🚀 Deployment
+
+### GitHub Pages
+This project is configured for GitHub Pages with Jekyll. The site is automatically built and deployed on each push to the main branch.
+
+**GitHub Pages URL**: https://funcle21.github.io/funcle-4x4/
+
+### Production Deployment
+
+The Django application can be deployed to:
+- **Heroku** (Recommended for quick setup - 5 minutes)
+- **PythonAnywhere** (Easiest to manage - $5/month)
+- **DigitalOcean** (Full control - $4+/month)
+- **AWS/Azure** (Enterprise solutions)
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions.
+
+### Continuous Integration
+
+GitHub Actions automatically:
+- Runs tests on every push
+- Checks code quality with flake8
+- Validates Django migrations
+- Builds GitHub Pages on main branch
+
+See [.github/workflows](.github/workflows) for workflow definitions.
+
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/NewFeature`)
-3. Commit changes (`git commit -m 'Add NewFeature'`)
-4. Push to branch (`git push origin feature/NewFeature`)
-5. Open a Pull Request
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for:
+- Development setup instructions
+- Coding standards and conventions
+- Testing guidelines
+- Pull request process
+
+### Quick Start for Contributors
+
+```bash
+# Clone and setup
+git clone https://github.com/funcle21/funcle-4x4.git
+cd funcle-4x4
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+
+# Configure and run
+cp .env.example .env
+python manage.py migrate
+python manage.py runserver
+```
+
+Visit `http://localhost:8000` in your browser.
 
 ## 📄 License
 
-This project is proprietary software. All rights reserved.
+This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 📞 Support
 
